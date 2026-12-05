@@ -1,1 +1,1 @@
-# findyourintersect
+# Intersect Coaching
