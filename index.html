@@ -1868,12 +1868,7 @@
         const flies = hero.querySelector(".x-sky__flies");
         const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        function skyFor(h) {
-          if (h >= 5 && h < 8) return "dawn";
-          if (h >= 8 && h < 17) return "day";
-          if (h >= 17 && h < 20) return "dusk";
-          return "night";
-        }
+        function skyFor(h) { return "day"; }
         function rnd(a, b) { return a + Math.random() * (b - a); }
         function setSky() {
           const sky = skyFor(new Date().getHours());
