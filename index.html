@@ -1139,13 +1139,10 @@
                 things through, and even my own therapist has called me a natural listener.
               </p>
               <p>
-                I grew up in the Muslim faith and I hold it with an open hand: whatever your
-                background, your doubts, or where you are with God right now, you're welcome here as
-                you are.
+                I am an Iraqi-American Muslim and live half my life in America and half my life in Qatar. I can hold difficult feelings, complex ideas, and seemingly-contradictory stances. Whoever you are, I welcome you into my space as you are.
               </p>
               <p>
-                What matters to me is patience, honest feedback, small steady steps, and believing in someone before they believe in
-                themselves.
+                What matters to me is honesty, grace, and non-judgement. I am often the one who believes in someone before they believe in themselves. Allah has breathed his spirit into all of us, hasn’t he?
               </p>
             </div>
           </div>
@@ -1270,8 +1267,8 @@
           </div>
           <div id="intake-wrap">
             <div class="x-progress" id="intake-progress" hidden>
-              <div class="x-progress__text" id="intake-step-text">Step 1 of 5</div>
-              <div class="x-progress__track" role="progressbar" aria-label="Intake progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+              <div class="x-progress__text" id="intake-step-text">Step 1 of 6</div>
+              <div class="x-progress__track" role="progressbar" aria-label="Intake progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
                 <div class="x-progress__fill" id="intake-fill"></div>
               </div>
             </div>
@@ -1282,8 +1279,8 @@
                 <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
               </div>
               <div class="x-step x-field" data-step>
-                <label for="f-name">First name</label>
-                <input type="text" id="f-name" name="first_name" autocomplete="given-name" required />
+                <label for="f-name">First and last name</label>
+                <input type="text" id="f-name" name="name" autocomplete="name" required />
               </div>
               <div class="x-step x-field" data-step>
                 <label for="f-email">Email</label>
@@ -1315,6 +1312,10 @@
                 <textarea id="f-well" name="what_are_you_doing_well_with" required></textarea>
               </div>
               <div class="x-step x-field" data-step>
+                <label for="f-clarity">What do you hope you get clarity on?</label>
+                <textarea id="f-clarity" name="what_do_you_hope_to_get_clarity_on" required></textarea>
+              </div>
+              <div class="x-step x-field" data-step>
                 <label for="f-else">Anything else you'd like me to know? <span class="x-opt">(optional)</span></label>
                 <textarea id="f-else" name="anything_else"></textarea>
               </div>
@@ -1339,7 +1340,7 @@
                 <path d="M2 55V24C2 13 11 6 22 1C33 6 42 13 42 24V55Z" fill="none" stroke="currentColor" stroke-width="1.5" />
                 <path d="M9 55V26C9 19 15 14 22 10C29 14 35 19 35 26V55" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" />
               </svg>
-              <p>Your calendar opens here once you've shared a little about yourself above.</p>
+              <p>Your calendar opens here once you've completed the intake form above.</p>
               <a class="x-btn" href="#intake">Go to the form</a>
             </div>
           </div>
@@ -1598,7 +1599,7 @@
               headers: { Accept: "application/json" },
             });
             if (!res.ok) throw new Error("Request failed");
-            const firstName = form.elements.first_name.value.trim();
+            const firstName = form.elements.name.value.trim();
             const email = form.elements.email.value.trim();
             const thanks = document.createElement("div");
             thanks.className = "x-thanks";
