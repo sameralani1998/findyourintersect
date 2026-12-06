@@ -1020,6 +1020,23 @@
       @media (prefers-reduced-motion: reduce) {
         .hero .x-zig__tail { animation: none; background-position: 40% 30%, 35% 50%; }
       }
+      /* The Starter offer: four step cards in a row, price block, two buttons */
+      .x-offer { display: grid; gap: 24px; }
+      .x-offer .head { margin: 0; }
+      .x-offer .head__eyebrow { color: var(--leather-dark); }
+      .x-offer__eg, .x-offer__sub, .x-offer__note { font-size: var(--size-small); color: var(--text-secondary); margin: 0; }
+      .x-offer .x-steps li { box-shadow: var(--card-shadow); }
+      @media (min-width: 900px) { .x-offer .x-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .x-offer .x-steps li { padding: 28px 24px; } }
+      .x-offer__inc { margin: 0; max-width: 64ch; padding-left: 16px; border-left: 3px solid var(--clay); }
+      .x-offer__price { display: grid; gap: 4px; }
+      .x-offer__fig { margin: 0; font: var(--type-display); color: var(--ink); }
+      .x-offer .x-actions { margin-top: 0; }
+      .x-offer .x-btn--soft { border-color: var(--leather); color: var(--ink); background: transparent; }
+      .x-offer .x-btn--soft:hover { background: rgb(139 94 60 / 0.08); }
+      .x-offer__note a { color: var(--leather-dark); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); }
+      /* The bar only has room for the Offer link in the phone menu and on wide screens */
+      @media (min-width: 900px) and (max-width: 1279px) { .x-navlinks a[href="#offer"] { display: none; } }
+      @media (max-width: 599px) { .x-offer .x-actions { flex-direction: column; } .x-offer .x-actions .x-btn { width: 100%; } }
     </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -1129,6 +1146,7 @@
           <li><a href="#faith">Faith</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#scope">What this is</a></li>
+          <li><a href="#offer">Offer</a></li>
         </ul>
         <a class="x-btn x-btn--small" href="#intake">Free intro call</a>
       </header>
@@ -1322,6 +1340,46 @@
             <p>This is a space for you to find your own answers to life’s difficult questions. I want you to find clarity and take action once you have it. Once you have found your own Intersect, you have graduated.</p>
             <p>I'm a coach, not a licensed therapist or counselor. This is not therapy, medical care, or a substitute for professional mental health treatment.</p>
           </div>
+        </section>
+
+        <section class="section x-desert x-band x-offer" id="offer" aria-labelledby="offer-h">
+          <div class="head">
+            <p class="head__eyebrow">The offer</p>
+            <h2 id="offer-h">Find Your Intersect: Starter</h2>
+            <p class="head__sub">In four weeks, get clear on one place you feel pulled between two sides, and leave with a way forward you actually believe in.</p>
+          </div>
+          <p class="x-offer__eg">Examples: family duty vs. my own path · career ambition vs. faith · my parents' expectations vs. my marriage · a gray-area halal/haram decision</p>
+          <ol class="x-steps">
+            <li>
+              <span class="x-steps__num" aria-hidden="true">1</span>
+              <h3>Name it</h3>
+              <p>Pin down the exact intersect and what's really at stake on each side.</p>
+            </li>
+            <li>
+              <span class="x-steps__num" aria-hidden="true">2</span>
+              <h3>Map both sides</h3>
+              <p>Values, fears, family and faith voices, and what you want underneath it all.</p>
+            </li>
+            <li>
+              <span class="x-steps__num" aria-hidden="true">3</span>
+              <h3>Find your Intersect</h3>
+              <p>The point where both sides can live, tested against real situations.</p>
+            </li>
+            <li>
+              <span class="x-steps__num" aria-hidden="true">4</span>
+              <h3>Live it</h3>
+              <p>Concrete next steps and how you'll handle the pushback.</p>
+            </li>
+          </ol>
+          <p class="x-offer__inc">Four weekly 1:1 video calls (about 60 minutes), a short reflection prompt between sessions, and a one-page written summary of your Intersect.</p>
+          <div class="x-offer__price">
+            <p class="x-offer__fig">$1,000</p>
+            <p class="x-offer__sub">Pay in full, or split it into payments at checkout with Klarna or Affirm.</p>
+          </div>
+          <div class="x-actions">
+            <a class="x-btn x-prime" id="pay-full" href="https://buy.stripe.com/28EfZj8d5akjbQReTB9ws00">Enroll · $1,000</a>
+          </div>
+          <p class="x-offer__note">Not sure yet? <a href="#intake">Start with a free intro call.</a></p>
         </section>
 
         <section class="x-panel x-dark x-forest-edge x-edge-dune x-pines" id="intake" aria-labelledby="intake-h">
@@ -2174,6 +2232,16 @@
           el.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
         });
       })();
+    </script>
+    <script>
+      // Offer buttons: open Stripe (or any https) links in a new tab.
+      ["pay-full", "pay-session"].forEach(function (id) {
+        var a = document.getElementById(id);
+        if (a && (a.getAttribute("href") || "").indexOf("https://") === 0) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+      });
     </script>
   </body>
 </html>
