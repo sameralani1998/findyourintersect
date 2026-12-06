@@ -998,23 +998,20 @@
         color: transparent;
         background-image:
           linear-gradient(200deg, rgb(232 220 198 / 0) 0%, rgb(232 220 198 / 0.45) 22%, rgb(232 220 198 / 0) 42%, rgb(62 82 54 / 0.4) 62%, rgb(62 82 54 / 0) 80%, rgb(201 146 94 / 0.35) 100%),
-          linear-gradient(100deg, #3E5236 0%, #5F6A4A 7%, #E8DCC6 16%, #D6B48C 24%, #C9925E 31%, #7C7A56 39%, #3E5236 46%, #9A9878 54%, #E8DCC6 62%, #CFA273 70%, #C9925E 76%, #6D7550 85%, #3E5236 92%, #E8DCC6 100%);
+          linear-gradient(100deg, #3E5236 0%, #5F6A4A 7%, #E8DCC6 16%, #E9C46A 24%, #C9925E 31%, #7C7A56 39%, #3E5236 46%, #9A9878 54%, #E8DCC6 62%, #D4A23C 70%, #C9925E 76%, #6D7550 85%, #3E5236 92%, #E8DCC6 100%);
         background-size: 220% 260%, 300% 100%;
         background-position: 0% 0%, 0% 50%;
         background-repeat: no-repeat;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45)) drop-shadow(0 0 14px rgb(42 36 32 / 0.35));
+        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)) drop-shadow(0 0 10px rgb(233 196 106 / 0.35)) drop-shadow(0 0 18px rgb(42 36 32 / 0.25));
         animation: x-tail-flow 14s ease-in-out infinite alternate, x-tail-drift 23s ease-in-out infinite alternate;
       }
       /* Fallback tone under the full-bleed photo: the light sky the headline actually sits on */
       .hero { background-color: #F3ECDF; }
       /* Dark fallback color for the tail; the visible fill is the clipped gradient via text-fill-color */
       .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { color: #2A2420; -webkit-text-fill-color: transparent; text-shadow: none; background: none; }
-      /* Gold outline around the flowing tail */
-      .hero .x-zig__tail, .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { -webkit-text-stroke: 1.4px #D4A23C; paint-order: stroke fill; }
-      @media (max-width: 640px) { .hero .x-zig__tail, .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { -webkit-text-stroke-width: 1px; } }
       @keyframes x-tail-flow { from { background-position: 100% 0%, 0% 50%; } to { background-position: 0% 100%, 100% 50%; } }
       @keyframes x-tail-drift { 0% { background-size: 220% 260%, 300% 100%; } 50% { background-size: 260% 220%, 320% 110%; } 100% { background-size: 200% 280%, 290% 100%; } }
       @media (prefers-reduced-motion: reduce) {
