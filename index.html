@@ -514,6 +514,7 @@
       .x-navlinks a[aria-current="true"] { color: var(--parchment); text-decoration: underline; text-decoration-color: var(--clay-light); text-decoration-thickness: 2px; text-underline-offset: 6px; }
       .x-menu-btn { display: none; }
       .main section[id] { scroll-margin-top: 96px; }
+      #intake-wrap { scroll-margin-top: 96px; }
 
       /* Between two worlds nav: desert sand on the left blending into forest green on the right */
       .x-top.x-sticky {
@@ -1378,25 +1379,6 @@
           </div>
         </section>
 
-        <section class="section x-desert" id="book" aria-labelledby="book-h">
-          <div class="head">
-            <h2 id="book-h">Book a free intro call</h2>
-            <p class="head__sub">Pick a time that works for you. 30 minutes, on Google Meet.</p>
-          </div>
-          <div class="x-booking" id="booking">
-            <div class="x-locked">
-              <svg viewBox="0 0 44 56" aria-hidden="true">
-                <path d="M2 55V24C2 13 11 6 22 1C33 6 42 13 42 24V55Z" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <path d="M9 55V26C9 19 15 14 22 10C29 14 35 19 35 26V55" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" />
-              </svg>
-              <p>Your calendar opens here once you've completed the intake form above.</p>
-              <a class="x-btn" href="#intake">Go to the form</a>
-            </div>
-          </div>
-          <div class="x-center" id="booking-fallback" hidden>
-            <a class="x-btn" id="booking-link" target="_blank" rel="noopener">Open the booking page</a>
-          </div>
-        </section>
       </main>
 
       <footer class="x-foot x-forest-edge x-pines">
@@ -1595,19 +1577,32 @@
       document.querySelectorAll("[data-brand]").forEach((el) => { el.textContent = BRAND_NAME; });
       document.querySelectorAll("[data-brand-subject]").forEach((el) => { el.value = "New " + BRAND_NAME + " intake"; });
 
-      // Booking stays locked until the intake form is sent; nothing is stored.
+      // The calendar opens in the same card right after the intake is sent; nothing is stored.
       const CALENDLY_URL = "https://calendly.com/sameralani-zrd5/free-intro-call";
       function unlockBooking(firstName, email) {
         const url =
-          CALENDLY_URL + "?hide_gdpr_banner=1&background_color=f3ecdf&text_color=2a2420&primary_color=8b5e3c" +
+          CALENDLY_URL + "?hide_gdpr_banner=1&hide_event_type_details=1&background_color=f3ecdf&text_color=2a2420&primary_color=8b5e3c" +
           "&name=" + encodeURIComponent(firstName) + "&email=" + encodeURIComponent(email);
-        const box = document.getElementById("booking");
+        const wrap = document.getElementById("intake-wrap");
+        const box = document.createElement("div");
+        box.className = "x-booking";
+        box.id = "booking";
+        box.style.marginTop = "16px";
         const widget = document.createElement("div");
         widget.className = "calendly-inline-widget";
         widget.setAttribute("data-url", url);
-        widget.style.minWidth = "320px";
-        widget.style.height = "700px";
-        box.replaceChildren(widget);
+        widget.style.minWidth = "300px";
+        widget.style.height = window.matchMedia("(max-width: 640px)").matches ? "900px" : "720px";
+        box.appendChild(widget);
+        const fb = document.createElement("p");
+        fb.className = "x-center";
+        fb.style.marginTop = "16px";
+        const link = document.createElement("a");
+        link.className = "x-btn x-btn--soft";
+        link.href = url; link.target = "_blank"; link.rel = "noopener";
+        link.textContent = "Open the calendar in a new tab";
+        fb.appendChild(link);
+        wrap.append(box, fb);
         const s = document.createElement("script");
         s.src = "https://assets.calendly.com/assets/external/widget.js";
         s.async = true;
@@ -1617,13 +1612,19 @@
           }
         };
         document.body.appendChild(s);
-        const link = document.getElementById("booking-link");
-        link.href = url;
-        document.getElementById("booking-fallback").hidden = false;
+        window.addEventListener("message", (e) => {
+          if (e.origin === "https://calendly.com" && e.data && e.data.event === "calendly.event_scheduled") {
+            const done = document.createElement("div");
+            done.className = "x-thanks";
+            done.setAttribute("role", "status");
+            done.textContent = "You're booked. Your Google Meet link is on its way to your email. Looking forward to talking with you.";
+            wrap.replaceChildren(done);
+          }
+        });
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         setTimeout(() => {
-          document.getElementById("book").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-        }, 900);
+          wrap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }, 300);
       }
 
       (function () {
@@ -1653,7 +1654,7 @@
             const thanks = document.createElement("div");
             thanks.className = "x-thanks";
             thanks.setAttribute("role", "status");
-            thanks.textContent = "Thank you for reaching out. That takes courage. Pick a time below for your free intro call.";
+            thanks.textContent = "Thank you for reaching out. That takes courage. Last step: pick a time for your free 30-minute intro call on Google Meet.";
             wrap.replaceChildren(thanks);
             unlockBooking(firstName, email);
           } catch (err) {
