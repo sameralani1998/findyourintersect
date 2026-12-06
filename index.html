@@ -385,6 +385,8 @@
       .x-jm [data-years] { transition: opacity var(--dur-quick) var(--ease-out); }
       .x-jm.has-active [data-years]:not(.is-on) { opacity: 0.22; }
       .x-jm.has-active .x-jm__label:not(.is-on) { opacity: 0.4; }
+      /* Every year pill keeps the legible 1988 look; only arcs, pins and place names dim */
+      .x-jm.has-active:not(.is-armed) .x-jm__tag:not(.is-on), .x-jm.has-active.is-in .x-jm__tag:not(.is-on) { opacity: 1; }
       .x-jm .x-jm__pin.is-on { transform: scale(1.4); }
       .x-jm .is-on .x-jm__line { stroke-width: 3.5; }
       /* Travelling chevrons along each arc (built in the journey map script) */
@@ -874,6 +876,7 @@
         #intake { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 3vw, 48px); align-items: start; }
         .x-intake__side { display: block; position: sticky; top: 120px; }
         #intake-wrap { width: 100%; max-width: 720px; }
+        .main > section#intake { padding-bottom: 88px; }
         #intake .x-form, #intake .x-progress { max-width: none; }
 
 
@@ -903,23 +906,23 @@
           padding-block: 0 24px;
           padding-inline: max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter)));
           grid-template-columns: minmax(0, 1fr);
-          grid-template-areas: "q" "." "a" "btn" ".";
+          grid-template-areas: "q" "a" "." "btn" ".";
           grid-template-rows:
-            minmax(calc(33.75vw - 0.8 * var(--split-a)), auto)
-            max(16px, calc(11.25vw - 26px - 0.2 * var(--split-a) - 18px))
             auto
             auto
-            minmax(24px, 1fr);
+            minmax(24px, 1fr)
+            auto
+            max(24px, calc(11.25vw - 50px));
         }
         .hero .x-hero-foot { display: contents; }
         .hero h1.x-zig {
           grid-area: q; justify-self: start; align-self: start; display: block; width: auto; max-width: 55vw; margin: 0;
-          padding: 7.3vw 0 32px; text-align: left;
+          padding: 7.3vw 0 0; text-align: left;
           font: 600 clamp(64px, 5.6vw, 104px)/1.05 var(--messiri); letter-spacing: 0;
         }
         .hero .x-zig__tail {
           grid-area: a; justify-self: center; display: flex; justify-content: center; align-items: baseline; column-gap: 0.25em;
-          text-align: center; margin-bottom: 18px; font-size: var(--split-a); line-height: 1;
+          text-align: center; margin: 0.12em 0 0; font-size: var(--split-a); line-height: 1.1;
           font-family: var(--messiri); font-weight: 600;
         }
         .hero .x-hero-foot .x-actions { grid-area: btn; justify-self: center; justify-content: center; align-self: center; }
@@ -1023,6 +1026,16 @@
       @keyframes x-tail-drift { 0% { background-size: 220% 260%, 300% 100%; } 50% { background-size: 260% 220%, 320% 110%; } 100% { background-size: 200% 280%, 290% 100%; } }
       @media (prefers-reduced-motion: reduce) {
         .hero .x-zig__tail { animation: none; background-position: 40% 30%, 35% 50%; }
+      }
+      /* Desktop: the tail sits one line under the headline on the light sky. Same flowing forest/sand blend with gold bands,
+         but every stop is dark enough to read on the sky (pale sage and sand darkened), with a tight dark shadow. */
+      @media (min-width: 1100px) {
+        .hero .x-zig__tail {
+          background-image:
+            linear-gradient(200deg, rgb(42 36 32 / 0) 0%, rgb(42 36 32 / 0.25) 22%, rgb(42 36 32 / 0) 42%, rgb(116 80 16 / 0.3) 62%, rgb(116 80 16 / 0) 80%, rgb(92 63 36 / 0.3) 100%),
+            linear-gradient(100deg, #263421 0%, #35412C 7%, #5C3F24 16%, #6E4C10 24%, #6A3F22 31%, #3A442C 39%, #263421 46%, #474A30 54%, #5C3F24 62%, #6E4C10 70%, #6A3F22 76%, #3A442C 85%, #263421 92%, #5C3F24 100%);
+          filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 4px rgb(20 16 12 / 0.35));
+        }
       }
       /* The Starter offer: one-column head, step cards (1 / 2 / 4 across), inclusions beside a price card */
       .x-offer { display: grid; gap: 24px; }
