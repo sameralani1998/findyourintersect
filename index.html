@@ -1598,7 +1598,7 @@
         fb.style.marginTop = "16px";
         const link = document.createElement("a");
         link.className = "x-btn x-btn--soft";
-        link.href = url + "&a1=" + encodeURIComponent((intakeSummary || "").slice(0, 1200)); link.target = "_blank"; link.rel = "noopener";
+        link.href = url + "&a1=" + encodeURIComponent((intakeSummary || "").slice(0, 1200)) + "&a3=Yes"; link.target = "_blank"; link.rel = "noopener";
         link.textContent = "Open the calendar in a new tab";
         fb.appendChild(link);
         wrap.append(box, fb);
@@ -1607,7 +1607,7 @@
         s.async = true;
         s.onload = () => {
           if (!widget.querySelector("iframe") && window.Calendly) {
-            window.Calendly.initInlineWidget({ url, parentElement: widget, prefill: { name: firstName, email: email, customAnswers: { a1: intakeSummary || "" } } });
+            window.Calendly.initInlineWidget({ url, parentElement: widget, prefill: { name: firstName, email: email, customAnswers: { a1: intakeSummary || "", a3: "Yes" } } });
           }
         };
         document.body.appendChild(s);
