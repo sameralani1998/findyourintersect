@@ -10,8 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=El+Messiri:wght@600;700&family=Libre+Caslon+Text:ital@1&family=Noto+Naskh+Arabic:wght@500&family=Oswald:wght@400;500&family=Reem+Kufi:wght@500&family=Source+Sans+3:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=El+Messiri:wght@600;700&family=Libre+Caslon+Text:ital@1&family=Oswald:wght@400;500&family=Reem+Kufi:wght@500&family=Source+Sans+3:wght@400..700&display=swap"
     />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -222,7 +223,7 @@
       .hero .x-zig__words > span + span { margin-left: 0.26em; }
       .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
       .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
-      /* "You don't have to." sits at the foot of the hero, centered above the button, over the photo's dunes (about #94816E) */
+      /* "You don't have to." sits at the foot of the hero, centered right above the button, over the photo's dunes (about #94816E): a light forest/sand/gold/white blend with a soft dark glow */
       .hero .x-hero-foot { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 18px; }
       .hero .x-hero-foot .x-actions { justify-content: center; }
       /* White by the owner's choice (about 3.7:1 on the dunes): El Messiri and Bitter halves both #FFFFFF with a thin dark shadow only. Do not recolor in contrast checks. */
@@ -363,6 +364,7 @@
       .x-tl--clay .x-tl__year, .x-tl--saddle .x-tl__year { font-family: var(--messiri); color: var(--leather-dark); }
       /* Journey map above the timeline: land base, plain pins, dashed arcs */
       .x-jm { --saddle: #8b5e3c; --forest-c: #2f3e2c; --clay-c: #b9774e; position: relative; width: 100%; max-width: 1000px; aspect-ratio: 1000 / 335; margin: 0 auto 36px; }
+      .x-jm__stage { position: absolute; inset: 0; }
       .x-jm__land { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; pointer-events: none; user-select: none; }
       .x-jm__arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
       .x-jm__arcs .x-jm__line { fill: none; stroke-width: 2; stroke-dasharray: 10 7; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke-width var(--dur-quick) var(--ease-out); }
@@ -417,7 +419,7 @@
       .x-faith h2 { font: var(--type-title); }
       .x-faith__quote { max-width: 38ch; color: var(--ink); }
       .x-faith__quote { display: grid; gap: 12px; }
-      .x-faith__ar { margin: 0; text-align: right; font: 500 clamp(22px, 2.6vw, 28px)/1.9 "Noto Naskh Arabic", serif; }
+      .x-faith__ar { margin: 0; text-align: right; font: 400 clamp(25px, 2.9vw, 32px)/2.3 "Amiri Quran", "Amiri", "Scheherazade New", serif; }
       .x-faith__cite { font: var(--type-small); color: var(--text-secondary); }
       .x-faith__body { display: grid; gap: 14px; }
       .x-faith__body p { max-width: 64ch; }
@@ -722,9 +724,6 @@
       .x-sky__glow { left: 50%; top: 56%; width: 80%; aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(233 196 106 / 0.9), rgb(233 196 106 / 0.35) 45%, rgb(233 196 106 / 0) 100%); mix-blend-mode: screen; opacity: 0; }
       /* A soft ground shade keeps the white "You don't have to." readable whatever the glow and sky do */
       .x-sky__ground { left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgb(42 36 32 / 0.3) 0%, rgb(42 36 32 / 0.14) 45%, rgb(42 36 32 / 0) 100%); }
-      /* A soft, static dark radial scrim where "You don't have to." sits (no box, no outline) */
-      .x-sky::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; background: radial-gradient(ellipse 42% 16% at 50% 80%, rgb(42 36 32 / 0.26) 0%, rgb(42 36 32 / 0.12) 55%, rgb(42 36 32 / 0) 100%); }
-      @media (min-width: 1100px) { .x-sky::before { background: radial-gradient(ellipse 34% 14% at 50% 66%, rgb(42 36 32 / 0.26) 0%, rgb(42 36 32 / 0.12) 55%, rgb(42 36 32 / 0) 100%); } }
       .x-sky__tint { left: 0; right: 0; top: 0; height: 55%; opacity: 0; transition: opacity 1.2s ease; }
       .x-sky__dim { inset: 0; background: rgb(12 14 28 / 0.2); opacity: 0; transition: opacity 1.2s ease; }
       .hero[data-sky="dawn"] .x-sky__tint { opacity: 1; background: linear-gradient(to bottom, rgb(250 196 170 / 0.3) 0%, rgb(232 160 170 / 0.16) 55%, rgb(232 160 170 / 0) 100%); }
@@ -906,11 +905,11 @@
           padding-block: 0 24px;
           padding-inline: max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter)));
           grid-template-columns: minmax(0, 1fr);
-          grid-template-areas: "q" "a" "." "btn" ".";
+          grid-template-areas: "q" "." "a" "btn" ".";
           grid-template-rows:
             auto
-            auto
             minmax(24px, 1fr)
+            auto
             auto
             max(24px, calc(11.25vw - 50px));
         }
@@ -922,7 +921,7 @@
         }
         .hero .x-zig__tail {
           grid-area: a; justify-self: center; display: flex; justify-content: center; align-items: baseline; column-gap: 0.25em;
-          text-align: center; margin: 0.12em 0 0; font-size: var(--split-a); line-height: 1.1;
+          text-align: center; margin: 0 0 18px; font-size: var(--split-a); line-height: 1.1;
           font-family: var(--messiri); font-weight: 600;
         }
         .hero .x-hero-foot .x-actions { grid-area: btn; justify-self: center; justify-content: center; align-self: center; }
@@ -1007,15 +1006,15 @@
       .hero .x-zig__tail {
         color: transparent;
         background-image:
-          linear-gradient(200deg, rgb(232 220 198 / 0) 0%, rgb(232 220 198 / 0.45) 22%, rgb(232 220 198 / 0) 42%, rgb(62 82 54 / 0.4) 62%, rgb(62 82 54 / 0) 80%, rgb(201 146 94 / 0.35) 100%),
-          linear-gradient(100deg, #3E5236 0%, #5F6A4A 7%, #E8DCC6 16%, #E9C46A 24%, #C9925E 31%, #7C7A56 39%, #3E5236 46%, #9A9878 54%, #E8DCC6 62%, #D4A23C 70%, #C9925E 76%, #6D7550 85%, #3E5236 92%, #E8DCC6 100%);
+          linear-gradient(200deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.5) 18%, rgb(255 255 255 / 0) 34%, rgb(240 200 96 / 0.65) 52%, rgb(240 200 96 / 0) 68%, rgb(255 246 220 / 0.45) 84%, rgb(255 246 220 / 0) 100%),
+          linear-gradient(100deg, #FFFFFF 0%, #E8DCC6 8%, #F2CF70 16%, #B8C69C 25%, #FFFDF6 33%, #E9C46A 41%, #EADFC8 49%, #A9BC8E 57%, #FFFFFF 65%, #F0C75E 73%, #E8DCC6 81%, #C2CFA6 89%, #FFF8E8 100%);
         background-size: 220% 260%, 300% 100%;
         background-position: 0% 0%, 0% 50%;
         background-repeat: no-repeat;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6)) drop-shadow(0 0 10px rgb(30 24 20 / 0.5)) drop-shadow(0 0 26px rgb(30 24 20 / 0.38));
+        filter: drop-shadow(0 1px 2px rgb(20 14 10 / 0.6)) drop-shadow(0 0 8px rgb(30 22 16 / 0.5)) drop-shadow(0 0 22px rgb(30 22 16 / 0.35));
         animation: x-tail-flow 14s ease-in-out infinite alternate, x-tail-drift 23s ease-in-out infinite alternate;
       }
       /* Fallback tone under the full-bleed photo: the light sky the headline actually sits on */
@@ -1026,16 +1025,6 @@
       @keyframes x-tail-drift { 0% { background-size: 220% 260%, 300% 100%; } 50% { background-size: 260% 220%, 320% 110%; } 100% { background-size: 200% 280%, 290% 100%; } }
       @media (prefers-reduced-motion: reduce) {
         .hero .x-zig__tail { animation: none; background-position: 40% 30%, 35% 50%; }
-      }
-      /* Desktop: the tail sits one line under the headline on the light sky. Same flowing forest/sand blend with gold bands,
-         but every stop is dark enough to read on the sky (pale sage and sand darkened), with a tight dark shadow. */
-      @media (min-width: 1100px) {
-        .hero .x-zig__tail {
-          background-image:
-            linear-gradient(200deg, rgb(42 36 32 / 0) 0%, rgb(42 36 32 / 0.25) 22%, rgb(42 36 32 / 0) 42%, rgb(116 80 16 / 0.3) 62%, rgb(116 80 16 / 0) 80%, rgb(92 63 36 / 0.3) 100%),
-            linear-gradient(100deg, #263421 0%, #35412C 7%, #5C3F24 16%, #6E4C10 24%, #6A3F22 31%, #3A442C 39%, #263421 46%, #474A30 54%, #5C3F24 62%, #6E4C10 70%, #6A3F22 76%, #3A442C 85%, #263421 92%, #5C3F24 100%);
-          filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 4px rgb(20 16 12 / 0.35));
-        }
       }
       /* The Starter offer: one-column head, step cards (1 / 2 / 4 across), inclusions beside a price card */
       .x-offer { display: grid; gap: 24px; }
@@ -1071,9 +1060,9 @@
 
       /* ---------- Phones (below 600px): a shorter page ----------
          Swipe rows (native overflow-x + scroll-snap, no scroll-jacking), read-more folds, a tap-to-open Scope row,
-         half the section padding and ornament heights, a shorter hero, and a sticky intro-call bar.
-         The hints, buttons and bar are added by script only while this width matches, so wider layouts keep their DOM. */
-      .x-swipe-hint, .x-more, .x-scope-toggle, .x-mbar { display: none; }
+         half the section padding and ornament heights, and a shorter hero.
+         The hints and buttons are added by script only while this width matches, so wider layouts keep their DOM. */
+      .x-swipe-hint, .x-more, .x-scope-toggle { display: none; }
       @media (max-width: 599px) {
         /* Swipe rows: each card about 85% wide so the next one peeks in; the row runs to the screen edge */
         .x-for ul.x-for__grid, .x-clarity ul.x-flips, #how ol.x-steps, #offer ol.x-steps, #worlds ol.x-tl__list {
@@ -1097,10 +1086,17 @@
         #worlds .x-tl__year { grid-column: 1; grid-row: 1; line-height: 30px; }
         #worlds .x-tl__dot { grid-column: 1; grid-row: 2; margin-top: 0; }
         #worlds .x-tl__label { grid-column: 1; grid-row: 3; max-width: 22ch; padding-top: 2px; }
-        /* Journey map shown smaller */
-        #worlds .x-jm { width: 86%; margin: 0 auto 12px; }
+        /* Journey map: edge to edge, a light crop of the empty sides so the map reads larger, and only the active leg shows */
+        #worlds .x-jm { width: calc(100% + 40px); max-width: none; margin: 0 -20px 16px; aspect-ratio: auto; height: 0; padding-bottom: calc(36.18% + 34px); overflow: hidden; }
+        #worlds .x-jm__stage { left: -5%; right: auto; top: 26px; bottom: auto; width: 108%; height: auto; aspect-ratio: 1000 / 335; }
+        #worlds .x-jm__land { opacity: 0.75; }
+        #worlds .x-jm__pin { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+        #worlds .x-jm__label { font-size: 16px; font-weight: 700; text-shadow: 0 0 4px var(--sand), 0 0 8px var(--sand); }
+        #worlds .x-jm__tag { font-size: 14px; padding: 2px 9px; }
+        #worlds .x-jm [data-years], #worlds .x-jm__label { transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out); }
+        #worlds .x-jm.has-active [data-years]:not(.is-on), #worlds .x-jm.has-active .x-jm__label:not(.is-on) { opacity: 0 !important; }
         /* Swipe hint, in the shared eyebrow style */
-        .x-swipe-hint { display: block; justify-self: stretch; margin: 0 0 -10px !important; text-align: right; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--text-secondary); }
+        .x-swipe-hint { display: block; position: relative; z-index: 2; justify-self: stretch; margin: 0 0 10px !important; line-height: 1.4; text-align: right; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--text-secondary); }
 
         /* Read-more folds: About, How I see faith, What we might talk about (full text stays in the page) */
         .x-fold:not(.is-open) .x-fold-rest { display: none; }
@@ -1144,35 +1140,12 @@
 
         /* Shorter hero so the next section peeks in */
         .hero { min-height: max(480px, 80vh); min-height: max(480px, 80svh); }
-        /* Tail: the same darker forest/sand/gold blend and tight dark shadow as desktop (no outline, stroke, box or pill) */
-        .hero .x-zig__tail {
-          background-image:
-            linear-gradient(200deg, rgb(42 36 32 / 0) 0%, rgb(42 36 32 / 0.25) 22%, rgb(42 36 32 / 0) 42%, rgb(116 80 16 / 0.3) 62%, rgb(116 80 16 / 0) 80%, rgb(92 63 36 / 0.3) 100%),
-            linear-gradient(100deg, #263421 0%, #35412C 7%, #5C3F24 16%, #6E4C10 24%, #6A3F22 31%, #3A442C 39%, #263421 46%, #474A30 54%, #5C3F24 62%, #6E4C10 70%, #6A3F22 76%, #3A442C 85%, #263421 92%, #5C3F24 100%);
-          filter: drop-shadow(0 1px 1px rgb(20 16 12 / 0.28)) drop-shadow(0 0 6px rgb(243 236 223 / 0.55));
-        }
-        /* Like desktop: the tail sits about one line under the headline on the pale sky, centered; the Book button stays at the bottom */
-        .hero .hero__copy { justify-content: flex-start; gap: 0; }
-        .hero .x-hero-foot { display: contents; }
-        .hero .x-zig__tail { align-self: center; margin: 0.55em 0 0; }
-        .hero .x-hero-foot .x-actions { margin-top: auto; padding-top: 24px; }
 
-        /* Sticky intro-call bar; hidden while the hero, the intake section or the intro overlay is showing */
-        .x-mbar {
-          display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-          padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
-          background: linear-gradient(to top, rgb(243 236 223 / 0.97) 72%, rgb(243 236 223 / 0));
-          transition: transform 0.3s var(--ease-out), visibility 0s linear 0s;
-        }
-        .x-mbar .x-btn { width: 100%; min-height: 48px; box-shadow: 0 4px 14px rgb(42 36 32 / 0.28); }
-        .x-mbar.is-hidden { transform: translateY(115%); visibility: hidden; transition: transform 0.3s var(--ease-out), visibility 0s linear 0.3s; }
-        /* The footer clears the bar */
-        .x-foot { padding-bottom: calc(72px + 68px + env(safe-area-inset-bottom, 0px)); }
       }
       @media (max-width: 599px) and (prefers-reduced-motion: reduce) {
-        .x-mbar, .x-mbar.is-hidden { transition: none; }
         .x-scope-toggle svg { transition: none; }
         .x-for ul.x-for__grid, .x-clarity ul.x-flips, #how ol.x-steps, #offer ol.x-steps, #worlds ol.x-tl__list { scroll-behavior: auto; }
+        #worlds .x-jm [data-years], #worlds .x-jm__label { transition: none; }
       }
     </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
@@ -1307,7 +1280,7 @@
             <div class="x-hero-foot">
               <p class="x-zig__tail" aria-hidden="true"><span class="x-tail__sand">You don't</span> <span class="x-tail__forest">have to.</span></p>
               <div class="x-actions">
-                <a class="x-btn x-prime" href="#intake">Book a free intro call</a>
+                <a class="x-btn x-prime" href="#for">Learn more</a>
               </div>
             </div>
           </div>
@@ -1377,7 +1350,7 @@
             <h2 id="worlds-h"><span class="x-w-sand">Between</span> <span class="x-w-forest">two worlds</span></h2>
           </div>
           <div class="x-worlds__sand">
-            <p class="x-tag"><span>Iraqi Heritage<br />Raised in Qatar</span></p>
+            <p class="x-tag"><span>Iraqi Heritage,<br />Raised in Qatar</span></p>
             <p>While I was born in America to Iraqi parents, my formative years were spent in Qatar. Qatar hosted a wide diaspora of Muslims from many different countries across the Eastern world, blessing me with close friends and international travels that exposed me to different flavors of Islam.</p>
           </div>
           <div class="x-worlds__forest">
@@ -1386,6 +1359,7 @@
           </div>
           <div class="x-tl">
             <figure class="x-jm" id="journey-map" role="img" aria-label="Journey map: in 1988 my parents moved from Iraq to America; in 1998 I was born in Virginia; in 2005 we moved to Qatar; in 2020 I moved back to America after graduating; in 2025 I married an Indian American Muslim.">
+              <div class="x-jm__stage">
               <img class="x-jm__land" src="journey-map-land.svg" alt="" aria-hidden="true" />
               <svg class="x-jm__arcs" viewBox="0 0 1000 335" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <defs>
@@ -1408,6 +1382,7 @@
               <span class="x-jm__tag x-jm__tag--1 x-jm__tag--above" data-years="1988" style="--c: var(--saddle); left: 52.03%; top: 17.37%" aria-hidden="true">1988</span>
               <span class="x-jm__tag x-jm__tag--2 x-jm__tag--above" data-years="2005" style="--c: var(--clay-c); left: 40.44%; top: 31.67%" aria-hidden="true">2005</span>
               <span class="x-jm__tag x-jm__tag--3 x-jm__tag--below" data-years="2020" style="--c: var(--forest-c); left: 62.62%; top: 47.28%" aria-hidden="true">2020</span>
+              </div>
             </figure>
             <ol class="x-tl__list" aria-label="Life timeline">
               <li class="x-tl__item x-tl--saddle"><span class="x-tl__year">1988</span><span class="x-tl__dot" aria-hidden="true"></span><span class="x-tl__label">My parents moved from Iraq to America</span></li>
@@ -1782,6 +1757,26 @@
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); }
           });
         });
+        // Phones: as the timeline row is swiped, the map follows the item snapped at the row's start.
+        const list = document.querySelector("#worlds .x-tl__list");
+        const phone = window.matchMedia("(max-width: 599px)");
+        if (list && items.length) {
+          let raf = 0;
+          const syncFromRow = () => {
+            raf = 0;
+            if (!phone.matches) return;
+            const lr = list.getBoundingClientRect();
+            const pad = parseFloat(getComputedStyle(list).scrollPaddingLeft) || 0;
+            let best = items[0], bestD = Infinity;
+            if (list.scrollLeft >= list.scrollWidth - list.clientWidth - 2) best = items[items.length - 1];
+            else items.forEach((li) => {
+              const d = Math.abs(li.getBoundingClientRect().left - lr.left - pad);
+              if (d < bestD) { bestD = d; best = li; }
+            });
+            if (best && best.dataset.year && best.dataset.year !== pinned) select(best.dataset.year);
+          };
+          list.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(syncFromRow); }, { passive: true });
+        }
         // Without the draw-in (reduced motion or no observer), select 1988 straight away.
         if (!map.classList.contains("is-armed")) select("1988");
       })();
@@ -2386,12 +2381,12 @@
       });
     </script>
     <script>
-      // Phones only (<=599px): swipe hints, read-more folds, the Scope row and the sticky intro-call bar (hidden over the hero, intake and intro).
+      // Phones only (<=599px): swipe hints, read-more folds and the Scope row.
       // Everything here is added while the phone width matches and removed when it doesn't, so wider layouts keep their DOM.
       (function () {
         if (!window.matchMedia) return;
         var mq = window.matchMedia("(max-width: 599px)");
-        var added = [], marked = [], io = null, mo = null;
+        var added = [], marked = [];
         function make(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
         function hint(row) {
           if (!row || !row.parentNode) return;
@@ -2459,45 +2454,8 @@
             h.parentNode.insertBefore(t, h.nextSibling);
             added.push(t);
           }
-          // Sticky intro-call bar
-          var bar = make("div", "x-mbar");
-          bar.id = "x-mbar";
-          var a = make("a", "x-btn x-prime", "Free intro call");
-          a.href = "#intake";
-          bar.appendChild(a);
-          document.body.appendChild(bar);
-          added.push(bar);
-          var intake = document.getElementById("intake"), intro = document.getElementById("intro"), heroEl = document.querySelector(".hero");
-          var inHero = !!heroEl, inIntake = false, introOn = !!(intro && !intro.hidden);
-          function upd() {
-            var hide = inHero || inIntake || introOn;
-            bar.classList.toggle("is-hidden", hide);
-            if (hide) { bar.setAttribute("inert", ""); bar.setAttribute("aria-hidden", "true"); }
-            else { bar.removeAttribute("inert"); bar.removeAttribute("aria-hidden"); }
-          }
-          if ("IntersectionObserver" in window) {
-            io = new IntersectionObserver(function (entries) {
-              entries.forEach(function (e) {
-                if (e.target === heroEl) inHero = e.isIntersecting;
-                else if (e.target === intake) inIntake = e.isIntersecting;
-                else if (e.target === intro) introOn = e.isIntersecting && !intro.hidden;
-              });
-              upd();
-            });
-            if (heroEl) io.observe(heroEl);
-            if (intake) io.observe(intake);
-            if (intro) io.observe(intro);
-          }
-          else inHero = false;
-          if (intro && "MutationObserver" in window) {
-            mo = new MutationObserver(function () { if (intro.hidden) { introOn = false; upd(); } });
-            mo.observe(intro, { attributes: true, attributeFilter: ["hidden"] });
-          }
-          upd();
         }
         function off() {
-          if (io) { io.disconnect(); io = null; }
-          if (mo) { mo.disconnect(); mo = null; }
           added.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
           marked.forEach(function (m) {
             m.classList.remove("x-fold", "x-fold--row", "x-fold-rest", "is-open");
