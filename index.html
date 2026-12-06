@@ -1149,10 +1149,15 @@
           background-image:
             linear-gradient(200deg, rgb(42 36 32 / 0) 0%, rgb(42 36 32 / 0.25) 22%, rgb(42 36 32 / 0) 42%, rgb(116 80 16 / 0.3) 62%, rgb(116 80 16 / 0) 80%, rgb(92 63 36 / 0.3) 100%),
             linear-gradient(100deg, #263421 0%, #35412C 7%, #5C3F24 16%, #6E4C10 24%, #6A3F22 31%, #3A442C 39%, #263421 46%, #474A30 54%, #5C3F24 62%, #6E4C10 70%, #6A3F22 76%, #3A442C 85%, #263421 92%, #5C3F24 100%);
-          filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 4px rgb(20 16 12 / 0.35));
+          filter: drop-shadow(0 1px 1px rgb(20 16 12 / 0.28)) drop-shadow(0 0 6px rgb(243 236 223 / 0.55));
         }
+        /* Like desktop: the tail sits about one line under the headline on the pale sky, centered; the Book button stays at the bottom */
+        .hero .hero__copy { justify-content: flex-start; gap: 0; }
+        .hero .x-hero-foot { display: contents; }
+        .hero .x-zig__tail { align-self: center; margin: 0.55em 0 0; }
+        .hero .x-hero-foot .x-actions { margin-top: auto; padding-top: 24px; }
 
-        /* Sticky intro-call bar; hidden while the intake section or the intro overlay is showing */
+        /* Sticky intro-call bar; hidden while the hero, the intake section or the intro overlay is showing */
         .x-mbar {
           display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
           padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
@@ -2381,7 +2386,7 @@
       });
     </script>
     <script>
-      // Phones only (<=599px): swipe hints, read-more folds, the Scope row and the sticky intro-call bar.
+      // Phones only (<=599px): swipe hints, read-more folds, the Scope row and the sticky intro-call bar (hidden over the hero, intake and intro).
       // Everything here is added while the phone width matches and removed when it doesn't, so wider layouts keep their DOM.
       (function () {
         if (!window.matchMedia) return;
@@ -2462,10 +2467,10 @@
           bar.appendChild(a);
           document.body.appendChild(bar);
           added.push(bar);
-          var intake = document.getElementById("intake"), intro = document.getElementById("intro");
-          var inIntake = false, introOn = !!(intro && !intro.hidden);
+          var intake = document.getElementById("intake"), intro = document.getElementById("intro"), heroEl = document.querySelector(".hero");
+          var inHero = !!heroEl, inIntake = false, introOn = !!(intro && !intro.hidden);
           function upd() {
-            var hide = inIntake || introOn;
+            var hide = inHero || inIntake || introOn;
             bar.classList.toggle("is-hidden", hide);
             if (hide) { bar.setAttribute("inert", ""); bar.setAttribute("aria-hidden", "true"); }
             else { bar.removeAttribute("inert"); bar.removeAttribute("aria-hidden"); }
@@ -2473,14 +2478,17 @@
           if ("IntersectionObserver" in window) {
             io = new IntersectionObserver(function (entries) {
               entries.forEach(function (e) {
-                if (e.target === intake) inIntake = e.isIntersecting;
+                if (e.target === heroEl) inHero = e.isIntersecting;
+                else if (e.target === intake) inIntake = e.isIntersecting;
                 else if (e.target === intro) introOn = e.isIntersecting && !intro.hidden;
               });
               upd();
             });
+            if (heroEl) io.observe(heroEl);
             if (intake) io.observe(intake);
             if (intro) io.observe(intro);
           }
+          else inHero = false;
           if (intro && "MutationObserver" in window) {
             mo = new MutationObserver(function () { if (intro.hidden) { introOn = false; upd(); } });
             mo.observe(intro, { attributes: true, attributeFilter: ["hidden"] });
