@@ -321,7 +321,7 @@
       .x-faith__quote { margin: 0; padding-left: 20px; border-left: 3px solid var(--clay); font: 600 clamp(21px, 2.4vw, 26px)/1.45 var(--messiri); }
       .x-tag { display: inline-flex; align-items: center; justify-self: start; min-height: 40px; padding: 0 16px; border-radius: 6px; font: 400 14px/1.2 var(--label); text-transform: uppercase; letter-spacing: 0.1em; }
       .x-worlds__sand .x-tag { font: 500 14px/1.2 var(--kufi); letter-spacing: 0.12em; color: var(--leather-dark); border: 1px solid rgb(139 94 60 / 0.55); }
-      .x-worlds__forest .x-tag { color: var(--sand); border: 1px solid rgb(232 220 198 / 0.55); }
+      .x-worlds__forest .x-tag { font: 500 14px/1.2 var(--kufi); letter-spacing: 0.12em; color: var(--sand); border: 1px solid rgb(232 220 198 / 0.55); }
       /* Desktop: sand on the left half, forest on the right, the title split across the seam */
       @media (min-width: 761px) {
         .x-worlds {
@@ -957,7 +957,9 @@
           border: solid transparent; border-width: 24px 16px 32px; padding: 20px;
           background-origin: padding-box, border-box; background-clip: padding-box, border-box;
         }
-        .x-worlds__forest { padding-inline: 20px; }
+        /* Match the sand box: 16px frame + 20px padding, so tags and text line up */
+        .x-worlds__forest { padding-inline: 36px; }
+        .x-worlds .x-tag { text-align: left; justify-self: start; }
         .x-tl { padding: 32px 20px 40px; }
         /* Tinted and dark panels */
         .x-panel, .x-faith, .x-note { padding-inline: 20px; }
@@ -1204,7 +1206,7 @@
             <p>While I was born in America to Iraqi parents, my formative years were spent in Qatar. Qatar hosted a wide diaspora of Muslims from many different countries across the Eastern world, blessing me with close friends and international travels that exposed me to different flavors of Islam.</p>
           </div>
           <div class="x-worlds__forest">
-            <p class="x-tag">First-Generation American</p>
+            <p class="x-tag"><span>First-Generation<br />American</span></p>
             <p>My dad was the oldest of 12 siblings and the only one to come to America. I understand how it feels to carry the weight of such generational changes that immigrant families often face.</p>
           </div>
           <div class="x-tl">
