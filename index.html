@@ -1012,6 +1012,9 @@
       .hero { background-color: #F3ECDF; }
       /* Dark fallback color for the tail; the visible fill is the clipped gradient via text-fill-color */
       .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { color: #2A2420; -webkit-text-fill-color: transparent; text-shadow: none; background: none; }
+      /* Gold outline around the flowing tail */
+      .hero .x-zig__tail, .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { -webkit-text-stroke: 1.4px #D4A23C; paint-order: stroke fill; }
+      @media (max-width: 640px) { .hero .x-zig__tail, .hero .x-zig__tail .x-tail__sand, .hero .x-zig__tail .x-tail__forest { -webkit-text-stroke-width: 1px; } }
       @keyframes x-tail-flow { from { background-position: 100% 0%, 0% 50%; } to { background-position: 0% 100%, 100% 50%; } }
       @keyframes x-tail-drift { 0% { background-size: 220% 260%, 300% 100%; } 50% { background-size: 260% 220%, 320% 110%; } 100% { background-size: 200% 280%, 290% 100%; } }
       @media (prefers-reduced-motion: reduce) {
