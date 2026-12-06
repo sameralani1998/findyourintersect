@@ -1579,7 +1579,7 @@
 
       // The calendar opens in the same card right after the intake is sent; nothing is stored.
       const CALENDLY_URL = "https://calendly.com/sameralani-zrd5/free-intro-call";
-      function unlockBooking(firstName, email) {
+      function unlockBooking(firstName, email, intakeSummary) {
         const url =
           CALENDLY_URL + "?hide_gdpr_banner=1&hide_event_type_details=1&background_color=f3ecdf&text_color=2a2420&primary_color=8b5e3c" +
           "&name=" + encodeURIComponent(firstName) + "&email=" + encodeURIComponent(email);
@@ -1589,8 +1589,7 @@
         box.id = "booking";
         box.style.marginTop = "16px";
         const widget = document.createElement("div");
-        widget.className = "calendly-inline-widget";
-        widget.setAttribute("data-url", url);
+        widget.className = "x-cal-embed";
         widget.style.minWidth = "300px";
         widget.style.height = window.matchMedia("(max-width: 640px)").matches ? "900px" : "720px";
         box.appendChild(widget);
@@ -1599,7 +1598,7 @@
         fb.style.marginTop = "16px";
         const link = document.createElement("a");
         link.className = "x-btn x-btn--soft";
-        link.href = url; link.target = "_blank"; link.rel = "noopener";
+        link.href = url + "&a1=" + encodeURIComponent((intakeSummary || "").slice(0, 1200)); link.target = "_blank"; link.rel = "noopener";
         link.textContent = "Open the calendar in a new tab";
         fb.appendChild(link);
         wrap.append(box, fb);
@@ -1608,7 +1607,7 @@
         s.async = true;
         s.onload = () => {
           if (!widget.querySelector("iframe") && window.Calendly) {
-            window.Calendly.initInlineWidget({ url, parentElement: widget });
+            window.Calendly.initInlineWidget({ url, parentElement: widget, prefill: { name: firstName, email: email, customAnswers: { a1: intakeSummary || "" } } });
           }
         };
         document.body.appendChild(s);
@@ -1643,9 +1642,11 @@
           btn.textContent = "Sending…";
           status.textContent = "";
           try {
+            const sendData = new FormData(form);
+            sendData.set("_subject", "New Intersect intake: " + form.elements.name.value.trim());
             const res = await fetch("https://formspree.io/f/xgaywqpe", {
               method: "POST",
-              body: new FormData(form),
+              body: sendData,
               headers: { Accept: "application/json" },
             });
             if (!res.ok) throw new Error("Request failed");
@@ -1656,7 +1657,17 @@
             thanks.setAttribute("role", "status");
             thanks.textContent = "Thank you for reaching out. That takes courage. Last step: pick a time for your free 30-minute intro call on Google Meet.";
             wrap.replaceChildren(thanks);
-            unlockBooking(firstName, email);
+            const fd = new FormData(form);
+            const areas = fd.getAll("areas").filter((a) => a !== "Other");
+            if (fd.get("areas_other")) areas.push(fd.get("areas_other"));
+            const intakeSummary = [
+              "Struggling with: " + (fd.get("what_are_you_struggling_with") || ""),
+              "Areas: " + (areas.join(", ") || "none"),
+              "Doing well with: " + (fd.get("what_are_you_doing_well_with") || ""),
+              "Hoping for clarity on: " + (fd.get("what_do_you_hope_to_get_clarity_on") || ""),
+              fd.get("anything_else") ? "Anything else: " + fd.get("anything_else") : ""
+            ].filter(Boolean).join("\n\n");
+            unlockBooking(firstName, email, intakeSummary);
           } catch (err) {
             status.textContent = "Something went wrong and your message didn't go through. Please try again in a moment.";
             btn.disabled = false;
