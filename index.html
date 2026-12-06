@@ -156,6 +156,9 @@
         --type-title: 700 clamp(30px, 4vw, 42px)/1.15 var(--slab);
         --type-display: 700 clamp(36px, 5.6vw, 58px)/1.08 var(--slab);
         --type-lede: 400 clamp(18px, 1.8vw, 20px)/1.6 var(--sans);
+        /* One style for every small uppercase label */
+        --type-eyebrow: 500 13px/1.3 var(--label);
+        --eyebrow-track: 0.16em;
 
         --r-s: 6px;
         --r-m: 8px;
@@ -168,7 +171,7 @@
       h1, h2, h3 { letter-spacing: -0.015em; }
       :focus-visible { outline-color: var(--leather); }
       .x-dark :focus-visible { outline-color: var(--sand); }
-      .hero__eyebrow, .head__eyebrow { font: 400 14px/1.3 var(--label); text-transform: uppercase; letter-spacing: 0.18em; color: var(--clay); }
+      .hero__eyebrow, .head__eyebrow { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--clay); }
       .head__sub { font-size: var(--size-body); }
 
       /* Wordmark bar */
@@ -177,11 +180,11 @@
       a.x-wordmark { display: inline-flex; align-items: center; min-height: var(--tap); }
       .x-wordmark--lg { font-size: 26px; }
 
-      /* Buttons: solid leather, uppercase label */
+      /* Buttons: one primary (filled leather pill) and one secondary (outlined pill), same height, face, size and tracking */
       .x-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
       .x-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 52px; padding: 0 30px; border: 1.5px solid transparent; border-radius: 6px;
+        min-height: 52px; padding: 0 30px; border: 1.5px solid transparent; border-radius: 999px;
         font: 500 15px/1.2 var(--label); text-transform: uppercase; letter-spacing: 0.09em;
         text-decoration: none; cursor: pointer;
         background: var(--leather); color: var(--parchment);
@@ -190,10 +193,12 @@
       }
       .x-btn:hover { background: var(--leather-dark); }
       .x-btn--soft { background: transparent; border-color: var(--sand); color: var(--parchment); box-shadow: none; }
+      /* Nav CTA: a smaller version of the primary */
+      .x-top .x-btn--small { background: var(--leather); color: var(--parchment); border-color: transparent; }
+      .x-top .x-btn--small:hover { background: var(--leather-dark); }
       .x-btn--soft:hover { background: rgb(232 220 198 / 0.14); }
       .x-btn--small { min-height: 44px; padding: 0 20px; font-size: 14px; }
       .x-btn[disabled] { opacity: 0.6; cursor: default; }
-      .x-free { font-size: var(--size-small); color: var(--hero-text-muted); }
 
       /* Hero: light dusk dunes, dark ink text, only a soft parchment fade behind the copy */
       .hero { border-radius: var(--r-l); min-height: max(540px, 90vh); align-items: stretch; background: #94816e; /* the dune tone under the white tail; the full-bleed photo covers it */ --hero-text: var(--ink); --hero-text-muted: var(--wood); }
@@ -205,16 +210,18 @@
       .hero .x-actions { margin-top: 0; }
       .hero .x-btn { background: var(--leather); color: var(--parchment); box-shadow: 0 4px 14px rgb(42 36 32 / 0.3); }
       .hero .x-btn:hover { background: var(--leather-dark); }
-      .hero h1, .hero .x-hero-second { color: var(--ink); }
+      .hero h1 { color: var(--ink); }
       .hero .hero__sub { color: var(--wood); }
       .hero .x-btn--soft { border-color: var(--leather); color: var(--ink); background: rgb(243 236 223 / 0.55); }
       .hero .x-btn--soft:hover { background: rgb(243 236 223 / 0.85); }
       .hero h1 { max-width: 18ch; }
-      /* Zigzag headline: one word per line, alternating left and right, then the answer centered */
-      .hero h1.x-zig { align-self: stretch; width: 100%; max-width: 900px; margin: 0 auto; display: grid; gap: 0.35em; font-size: clamp(44px, 6.4vw, 80px); line-height: 0.92; }
-      .x-zig__words { display: grid; }
-      .x-zig__words > span:nth-child(odd) { justify-self: start; }
-      .x-zig__words > span:nth-child(even) { justify-self: end; }
+      /* Headline: two lines at every width ("It's tiring / to pick a side."), left-aligned, then the answer */
+      .hero h1.x-zig { align-self: stretch; width: 100%; max-width: 900px; margin: 0; display: block; text-align: left; font-size: clamp(44px, 6.4vw, 80px); line-height: 1.05; }
+      .hero .x-zig__words { display: block; }
+      .hero .x-zig__words > span { display: inline; }
+      .hero .x-zig__words > span + span { margin-left: 0.26em; }
+      .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
+      .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
       /* "You don't have to." sits at the foot of the hero, centered above the button, over the photo's dunes (about #94816E) */
       .hero .x-hero-foot { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 18px; }
       .hero .x-hero-foot .x-actions { justify-content: center; }
@@ -229,16 +236,15 @@
         .hero h1.x-zig { font-size: clamp(30px, 10vw, 42px); padding-inline: 4px; }
         .x-zig__tail { font-size: clamp(28px, 8vw, 32px); }
       }
-      .x-hero-second { margin: 0; max-width: 28ch; font: 700 clamp(21px, 2.4vw, 27px)/1.3 var(--slab); color: inherit; }
       .hero__sub { max-width: 44ch; }
 
       /* Ridge line divider */
       .x-ridge { display: block; width: 100%; height: 40px; color: var(--wood); opacity: 0.55; margin-block: 8px; }
 
       /* Clarity */
-      .x-clarity { text-align: center; padding: clamp(40px, 7vw, 88px) 0 clamp(24px, 4vw, 48px); display: grid; justify-items: center; gap: 20px; }
+      .x-clarity { text-align: left; padding: clamp(40px, 7vw, 88px) 0 clamp(24px, 4vw, 48px); display: grid; justify-items: start; gap: 20px; }
       .x-clarity h2 { font: var(--type-title); max-width: 18ch; }
-      .x-clarity h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 20px auto 0; background: var(--clay); }
+      .x-clarity h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 20px 0 0; background: var(--clay); }
       .x-clarity p { max-width: 56ch; color: var(--text-secondary); }
 
       /* Who it's for: open sand section, one faint lattice that fades out behind the text, two-world cards */
@@ -248,8 +254,8 @@
       .x-for .head__eyebrow { color: var(--leather-dark); }
       .x-for h2 { font: var(--type-title); font-family: var(--messiri); max-width: 22ch; }
       .x-for__intro { max-width: 62ch; }
-      .x-for__why { max-width: 62ch; color: var(--text-secondary); padding-left: 16px; border-left: 3px solid var(--clay); }
-      .x-for__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; list-style: none; margin: 8px 0 0; padding: 0; }
+      .x-for__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; list-style: none; margin: 8px 0 0; padding: 0; }
+      @media (min-width: 600px) { .x-for__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       .x-for__grid li { display: grid; align-content: start; gap: 8px; padding: 22px 24px; border-radius: var(--r-l); border-top: 4px solid var(--clay); background-image: linear-gradient(rgb(92 64 51 / 0.05), rgb(92 64 51 / 0.05)); box-shadow: var(--card-shadow); }
       .x-for__grid li:nth-child(even) { border-top-color: var(--pine); }
       .x-for__grid h3 { font: var(--type-heading); font-family: var(--messiri); letter-spacing: 0; }
@@ -336,8 +342,9 @@
         .x-w-sand, .x-w-forest { padding-top: 72px; padding-bottom: 24px; }
         .x-w-sand { text-align: right; padding-right: 0.3em; background-color: var(--sand); background-image: var(--topo); background-size: 640px 640px; }
         .x-w-forest { text-align: left; padding-left: 0.3em; color: var(--parchment); background-color: var(--forest); background-image: linear-gradient(rgb(47 62 44 / 0.8), rgb(47 62 44 / 0.8)), var(--leaves); background-size: auto, 240px 240px; background-repeat: no-repeat, repeat; }
-        .x-worlds__forest { -webkit-mask: none; mask: none; padding-top: 40px; padding-bottom: 112px; background-position: 0 calc(100% - 12px), 0 0, 0 0; }
-        .x-worlds__sand { padding-top: 40px; padding-bottom: 112px; }
+        .x-worlds { align-items: stretch; }
+        .x-worlds__forest { -webkit-mask: none; mask: none; background-position: 0 calc(100% - 12px), 0 0, 0 0; }
+        .x-worlds__sand, .x-worlds__forest { align-self: stretch; padding: 40px clamp(24px, 4vw, 48px) 96px; }
       }
       /* Life timeline: plain sand band across both worlds; saddle/clay nodes for the Arab world, forest/pine for America */
       .x-worlds { grid-template-areas: "title" "sand" "forest" "tl"; }
@@ -372,6 +379,9 @@
       .x-jm__pin { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--sand); transition: transform var(--dur-quick) var(--ease-out), opacity var(--dur-quick) var(--ease-out); }
       .x-jm__label { position: absolute; font: 600 clamp(12px, 1.5vw, 15px)/1.2 "Source Sans 3", var(--sans); color: var(--ink); white-space: nowrap; transition: opacity var(--dur-quick) var(--ease-out); }
       .x-jm__tag { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--c); background: var(--parchment); font: 600 clamp(12px, 1.3vw, 13px)/1.3 "Source Sans 3", var(--sans); color: var(--ink); white-space: nowrap; }
+      /* Pills sit just above (or below) their arc, never on the dashed line */
+      .x-jm__tag--above { transform: translate(-50%, calc(-100% - 6px)); }
+      .x-jm__tag--below { transform: translate(-50%, 6px); }
       .x-jm [data-years] { transition: opacity var(--dur-quick) var(--ease-out); }
       .x-jm.has-active [data-years]:not(.is-on) { opacity: 0.22; }
       .x-jm.has-active .x-jm__label:not(.is-on) { opacity: 0.4; }
@@ -388,7 +398,7 @@
         .x-jm .x-jm__reveal { stroke-dashoffset: 0 !important; transition: none !important; }
         .x-jm .x-jm__tag { opacity: 1 !important; transition: none !important; }
       }
-      @media (min-width: 700px) {
+      @media (min-width: 761px) {
         .x-tl__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 16px; }
         .x-tl__list::before { left: 10%; right: 10%; top: 45px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--tl-saddle) 0%, var(--tl-forest) 25%, var(--tl-clay) 50%, var(--tl-forest) 75%, var(--tl-forest) 100%); }
         .x-tl__item { grid-template-columns: 1fr; grid-template-rows: 30px 16px auto; row-gap: 8px; justify-items: center; text-align: center; }
@@ -420,7 +430,7 @@
       @media (min-width: 900px) { .x-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
       .x-steps li { padding: 28px; border-radius: var(--r-l); background-color: var(--map-sand); background-image: var(--paper); color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); display: grid; align-content: start; gap: 12px; }
       .x-steps__num { width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; background: var(--forest); color: var(--parchment); font: 500 20px/1 var(--label); }
-      .x-steps h3 { font: var(--type-heading); }
+      .x-steps h3, .x-offer .x-steps h3 { font: var(--type-heading); letter-spacing: -0.015em; }
       .x-steps p { color: var(--ink-soft); }
       .x-promise { margin-top: 28px; text-align: center; font: italic 400 22px/1.45 var(--caslon); color: var(--parchment); }
       #how .x-promise { display: block; width: 100%; max-width: 40em; margin-inline: auto; text-align: center; justify-self: center; align-self: center; }
@@ -462,7 +472,7 @@
       /* Footer */
       .x-foot { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 56px 24px 72px; margin-top: 24px; color: rgb(243 236 223 / 0.85); font-size: var(--size-small); }
       .x-foot p:first-of-type { color: var(--parchment); }
-      .x-foot p:nth-of-type(2) { font: 400 14px/1.4 var(--label); text-transform: uppercase; letter-spacing: 0.12em; color: var(--sand); }
+      .x-foot p:nth-of-type(2) { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--sand); }
 
       /* ---------- Forest world: jagged evergreen ridge on top, pine tree line along the bottom ---------- */
       .x-forest-edge {
@@ -480,7 +490,7 @@
         mask: var(--ridge) 0 0 / 96px 24px repeat-x, linear-gradient(#000 0 0) 0 23px / 100% calc(100% - 46px) no-repeat, var(--dune) 0 100% / 100% 24px no-repeat;
       }
       .x-pines.x-edge-dune::after { bottom: 12px; }
-      .x-badge { display: inline-block; padding: 6px 12px; border: 1px solid rgb(232 220 198 / 0.6); outline: 1px solid rgb(232 220 198 / 0.35); outline-offset: 3px; border-radius: 3px; font: 400 14px/1.3 var(--label); text-transform: uppercase; letter-spacing: 0.14em; color: var(--sand); margin: 4px 0 4px 4px; }
+      .x-badge { display: inline-block; padding: 6px 12px; border: 1px solid rgb(232 220 198 / 0.6); outline: 1px solid rgb(232 220 198 / 0.35); outline-offset: 3px; border-radius: 3px; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--sand); margin: 4px 0 4px 4px; }
       .x-first { margin: 0 0 28px; font-size: var(--size-small); color: var(--clay-light); font-weight: 600; }
 
       /* ---------- Desert world: El Messiri headings, Kufi eyebrows, lattice bands and dune dividers ---------- */
@@ -490,14 +500,11 @@
       .x-band::before, .x-band::after { content: ""; position: absolute; left: clamp(12px, 3vw, 28px); right: clamp(12px, 3vw, 28px); height: 32px; z-index: -1; background-image: var(--band); background-size: 40px 32px; background-repeat: repeat-x; background-position: center; opacity: 0.75; }
       .x-band::before { top: 18px; }
       .x-band::after { bottom: 18px; }
+      /* Faith runs straight into Topics: Topics' top band is the only divider between them */
+      #faith.x-band::after { display: none; }
       .x-topics li { border-left-color: var(--clay); }
       .x-topics li:nth-child(even) { border-left-color: var(--leather); }
 
-      /* Booking: locked until the intake form is sent */
-      .x-locked { display: grid; justify-items: center; gap: 18px; text-align: center; padding: clamp(44px, 7vw, 80px) 24px; background-color: var(--parchment); }
-      .x-locked svg { width: 44px; height: 56px; color: var(--clay); }
-      .x-locked p { max-width: 34ch; font: 600 clamp(20px, 2.2vw, 24px)/1.45 var(--messiri); color: var(--ink); }
-      .x-locked .x-btn { min-height: 48px; }
       .x-center[hidden] { display: none; }
 
       /* Sticky nav bar, built into the forest header */
@@ -593,7 +600,6 @@
         /* The sand and forest edges stay in the lower part, so nothing dark sits behind the headline */
         .hero .x-sky__edge { -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 45%); mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 45%); }
         /* A soft light halo; the tight inner layers hold 4.5:1 where a word crosses the pine ridge */
-        .x-zig__words > span { text-shadow: 0 0 3px rgb(243 236 223 / 0.9), 0 0 8px rgb(243 236 223 / 0.75), 0 0 18px rgb(243 236 223 / 0.7), 0 1px 2px rgb(243 236 223 / 0.5); }
         .hero[data-sky="night"] .x-zig__words > span { text-shadow: 0 0 3px rgb(16 18 32 / 0.6), 0 0 18px rgb(16 18 32 / 0.7), 0 1px 2px rgb(0 0 0 / 0.5); }
       }
 
@@ -601,7 +607,7 @@
       :root, :root[data-theme] { --ease-out: cubic-bezier(.22,1,.36,1); }
 
       /* Reframe cards: thought on the front, the question on the back */
-      .x-flips-hint { margin-top: 8px; font: 500 12px/1.2 var(--label); text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-secondary); }
+      .x-flips-hint { margin-top: 8px; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--text-secondary); }
       /* Circles like the logo's: always 2 across, each 208px to 288px, centered in its cell */
       .x-flips { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; text-align: center; }
       .x-flips > li { display: flex; justify-content: center; align-items: center; min-width: 0; container-type: inline-size; }
@@ -626,13 +632,13 @@
       .x-flip--forest .x-flip__face { background: #2f3e2c; color: #f3ecdf; }
       .x-flip .x-flip__back, .x-flip--forest .x-flip__back { background: linear-gradient(135deg, #E9C46A, #D4A23C 55%, #A97A26); color: #2A2420; }
       .x-flip__quote { font: italic 400 clamp(14px, 6cqi, 17.5px)/1.35 "Libre Caslon Text", Georgia, serif; letter-spacing: 0; }
-      .x-flip__eyebrow { font: 500 12px/1.2 var(--label); text-transform: uppercase; letter-spacing: 0.1em; color: #2A2420; opacity: 0.85; }
+      .x-flip__eyebrow { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: #2A2420; opacity: 0.85; }
       .x-flip__q { font: 600 clamp(13px, 5.2cqi, 15px)/1.35 "Bitter", Georgia, serif; letter-spacing: 0; color: #2A2420; }
       .x-flip__face { min-width: 0; height: auto; }
       .x-flip__quote, .x-flip__q { overflow-wrap: break-word; min-width: 0; }
       /* Longer faces: slightly smaller text so it stays inside the circle */
       .x-flip__quote.x-flip--long { font-size: clamp(13px, 5.4cqi, 16px); line-height: 1.3; }
-      .x-flip__q.x-flip--long { font-size: clamp(12px, 4.7cqi, 14px); line-height: 1.3; }
+      .x-flip__q.x-flip--long { font-size: clamp(13px, 4.7cqi, 14px); line-height: 1.3; }
       .x-worlds__sand, .x-worlds__forest { min-width: 0; }
       .x-worlds .x-tag { max-width: 100%; padding-block: 8px; }
       .x-flip__face::after {
@@ -647,22 +653,27 @@
         .x-flips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .x-flip { width: 100%; min-width: 0; }
         .x-flip__face { padding: 14%; gap: 6px; }
-        .x-flip__quote { font-size: clamp(12px, 7.6cqi, 17px); line-height: 1.28; }
-        .x-flip__eyebrow { letter-spacing: 0.086em; }
-        .x-flip__q { font-size: clamp(12px, 6.4cqi, 15px); line-height: 1.25; }
+        .x-flip__quote { font-size: clamp(13px, 7.6cqi, 17px); line-height: 1.28; }
+        .x-flip__q { font-size: clamp(13px, 6.4cqi, 15px); line-height: 1.25; }
         .x-flip__face:has(.x-flip--long) { padding: 12%; gap: 4px; }
-        .x-flip__quote.x-flip--long { font-size: clamp(12px, 6.8cqi, 15px); line-height: 1.22; }
-        .x-flip__q.x-flip--long { font-size: 12px; line-height: 1.2; }
-        .x-flip__face:has(.x-flip__q.x-flip--long) .x-flip__eyebrow { font-size: 12px; letter-spacing: 0.04em; }
+        .x-flip__quote.x-flip--long { font-size: clamp(13px, 6.8cqi, 15px); line-height: 1.22; }
+        .x-flip__q.x-flip--long { font-size: 13px; line-height: 1.22; }
+      }
+      /* Narrow phones: one larger circle per row so the long questions never clip at the curve */
+      @media (max-width: 439px) {
+        .x-flips { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        .x-flip { width: min(100%, 260px); }
+        .x-flip__face, .x-flip__face:has(.x-flip--long) { padding: 15%; gap: 8px; }
+        .x-flip__quote, .x-flip__quote.x-flip--long { font-size: 16px; line-height: 1.3; }
+        .x-flip__q, .x-flip__q.x-flip--long { font-size: 15px; line-height: 1.3; }
       }
 
       /* Benefit cards: lift, and the top strip brightens */
       .x-for__grid li { position: relative; overflow: hidden; border-top: 0; padding-top: 26px; transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), opacity 0.7s var(--ease-out) var(--d, 0s), translate 0.7s var(--ease-out) var(--d, 0s); }
       .x-for__grid li::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--clay); transition: filter 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
-      .x-for__grid li:nth-child(even)::before { background: var(--pine); }
+      .x-for__grid li:nth-child(even)::before { background: var(--clay); }
       .x-for__grid li:hover, .x-for__grid li:focus-within { transform: translateY(-4px); box-shadow: var(--card-shadow), 0 14px 28px rgb(36 25 19 / 0.12); }
       .x-for__grid li:hover::before, .x-for__grid li:focus-within::before { filter: brightness(1.2); box-shadow: 0 0 12px rgb(185 119 78 / 0.55); }
-      .x-for__grid li:nth-child(even):hover::before, .x-for__grid li:nth-child(even):focus-within::before { box-shadow: 0 0 12px rgb(74 93 63 / 0.55); }
 
       /* Heading reveal: classes are added by script, so everything stays visible without it */
       .x-rv-mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
@@ -681,7 +692,7 @@
 
       /* Intake, one question at a time */
       .x-progress { display: grid; gap: 10px; max-width: 640px; margin-bottom: 26px; }
-      .x-progress__text { font: 500 12px/1.2 var(--label); text-transform: uppercase; letter-spacing: 0.2em; color: var(--sand); }
+      .x-progress__text { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--sand); }
       .x-progress__track { height: 4px; border-radius: 999px; background: #e8dcc6; overflow: hidden; }
       .x-progress__fill { height: 100%; width: 20%; border-radius: inherit; background: linear-gradient(90deg, #b9774e, #2f3e2c); transition: width 0.6s cubic-bezier(.22,1,.36,1); }
       .x-step[hidden] { display: none; }
@@ -709,6 +720,9 @@
       .x-sky__glow { left: 50%; top: 56%; width: 80%; aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(233 196 106 / 0.9), rgb(233 196 106 / 0.35) 45%, rgb(233 196 106 / 0) 100%); mix-blend-mode: screen; opacity: 0; }
       /* A soft ground shade keeps the white "You don't have to." readable whatever the glow and sky do */
       .x-sky__ground { left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgb(42 36 32 / 0.3) 0%, rgb(42 36 32 / 0.14) 45%, rgb(42 36 32 / 0) 100%); }
+      /* A soft, static dark radial scrim where "You don't have to." sits (no box, no outline) */
+      .x-sky::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; background: radial-gradient(ellipse 42% 16% at 50% 80%, rgb(42 36 32 / 0.26) 0%, rgb(42 36 32 / 0.12) 55%, rgb(42 36 32 / 0) 100%); }
+      @media (min-width: 1100px) { .x-sky::before { background: radial-gradient(ellipse 34% 14% at 50% 66%, rgb(42 36 32 / 0.26) 0%, rgb(42 36 32 / 0.12) 55%, rgb(42 36 32 / 0) 100%); } }
       .x-sky__tint { left: 0; right: 0; top: 0; height: 55%; opacity: 0; transition: opacity 1.2s ease; }
       .x-sky__dim { inset: 0; background: rgb(12 14 28 / 0.2); opacity: 0; transition: opacity 1.2s ease; }
       .hero[data-sky="dawn"] .x-sky__tint { opacity: 1; background: linear-gradient(to bottom, rgb(250 196 170 / 0.3) 0%, rgb(232 160 170 / 0.16) 55%, rgb(232 160 170 / 0) 100%); }
@@ -766,9 +780,9 @@
 
       /* Gold rule under every section heading, drawn just after the heading reveal */
       main section h2::after { content: ""; display: block; width: 56px; height: 2px; margin: 16px 0 0; background: linear-gradient(90deg, #E9C46A, #A97A26); transform-origin: left center; }
-      .x-clarity h2::after { height: 2px; margin: 20px auto 0; background: linear-gradient(90deg, #E9C46A, #A97A26); }
+      .x-clarity h2::after { height: 2px; margin: 20px 0 0; background: linear-gradient(90deg, #E9C46A, #A97A26); transform-origin: left center; }
       .x-worlds__title h2::after { justify-self: center; margin-inline: auto; }
-      .x-clarity h2::after, .x-worlds__title h2::after { transform-origin: center; }
+      .x-worlds__title h2::after { transform-origin: center; }
       .x-worlds__title h2::after { display: none; }
       .x-rv-arm h2::after { transform: scaleX(0); transition: transform 0.9s cubic-bezier(.22,1,.36,1) 0.75s; }
       .x-rv-arm.is-in h2::after { transform: scaleX(1); }
@@ -816,14 +830,16 @@
 
         /* Hero: the zigzag stays in the sky, in the upper ~45% */
         .hero .hero__copy { padding-top: 28px; }
-        .hero h1.x-zig { max-width: 1100px; font-size: clamp(40px, min(3.5vw, 6vh), 72px); line-height: 0.86; gap: 0.2em; }
-        .x-zig__words > span { text-shadow: 0 0 18px rgb(243 236 223 / 0.7), 0 1px 2px rgb(243 236 223 / 0.5); }
+        .hero h1.x-zig { max-width: 1100px; font-size: clamp(40px, min(3.5vw, 6vh), 72px); line-height: 0.86; }
 
         /* Who this is for: text left (5/12), 2x2 cards right (7/12) */
         .x-for { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(48px, 5vw, 96px); row-gap: 24px; align-items: start; padding-inline: 0; }
         .x-for > * { grid-column: 1; }
         .x-for .x-for__grid { grid-column: 2; grid-row: 1 / -1; align-self: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; }
         .x-for__grid li { padding: 30px 28px 28px; }
+        /* Close the gap under the cards and above Clarity */
+        .main > section.x-for:not(.hero):not(.x-worlds) { padding-bottom: clamp(24px, 3vw, 48px); }
+        .main > section.x-clarity:not(.hero):not(.x-worlds) { padding-top: clamp(64px, 6vw, 96px); }
 
         /* Clarity: sticky intro left (4/12), flip cards 3x2 right (8/12) */
         .x-clarity { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(48px, 5vw, 96px); align-items: start; justify-items: stretch; text-align: left; }
@@ -832,7 +848,7 @@
         .x-clarity .x-flips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
         /* About: photo strip (7/12) beside the text (5/12) */
-        .x-about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(40px, 4.5vw, 80px); }
+        .x-about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; column-gap: clamp(40px, 4.5vw, 80px); }
         .x-about__photo { width: 100%; margin: 0; }
 
         /* Between two worlds: wider map and timeline */
@@ -840,10 +856,12 @@
         .x-jm { max-width: 1200px; }
         .x-tl__list { max-width: none; }
 
-        /* Faith and scope: heading left (4/12), body right (8/12) */
-        .x-faith, .x-note { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(48px, 5vw, 96px); row-gap: 24px; align-items: start; }
-        .x-faith > h2, .x-note > h2 { grid-column: 1; grid-row: 1 / span 2; }
-        .x-faith > :not(h2), .x-note > :not(h2) { grid-column: 2; }
+        /* Faith and scope: heading across the top, content in two balanced columns below */
+        .x-faith, .x-note { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 5vw, 96px); row-gap: 24px; align-items: start; }
+        .x-faith { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+        .x-faith > h2, .x-note > h2 { grid-column: 1 / -1; }
+        .x-faith > .x-faith__quote { grid-column: 1; }
+        .x-faith > .x-faith__body { grid-column: 2; }
 
         /* Topics and steps */
         .x-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -853,12 +871,11 @@
         .x-promise { margin-top: 48px; }
 
         /* Intake: reassurance left (5/12, sticky), form right (7/12) */
-        #intake { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(48px, 5vw, 96px); align-items: start; }
+        #intake { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 3vw, 48px); align-items: start; }
         .x-intake__side { display: block; position: sticky; top: 120px; }
-        #intake-wrap { width: 100%; max-width: 640px; }
+        #intake-wrap { width: 100%; max-width: 720px; }
+        #intake .x-form, #intake .x-progress { max-width: none; }
 
-        /* Booking: a wider, centered calendar */
-        #book .head, #book .x-booking { width: 100%; max-width: 1000px; margin-inline: auto; }
 
         /* Footer: brand left, links centre, small print right */
         .x-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 48px; row-gap: 6px; align-items: center; justify-items: stretch; text-align: left; padding: 80px clamp(40px, 4vw, 64px) 96px; }
@@ -900,11 +917,6 @@
           padding: 7.3vw 0 32px; text-align: left;
           font: 600 clamp(64px, 5.6vw, 104px)/1.05 var(--messiri); letter-spacing: 0;
         }
-        .hero .x-zig__words { display: block; }
-        .hero .x-zig__words > span { display: inline; }
-        .hero .x-zig__words > span + span { margin-left: 0.26em; }
-        .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
-        .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
         .hero .x-zig__tail {
           grid-area: a; justify-self: center; display: flex; justify-content: center; align-items: baseline; column-gap: 0.25em;
           text-align: center; margin-bottom: 18px; font-size: var(--split-a); line-height: 1;
@@ -950,7 +962,6 @@
         :root, :root[data-theme="dark"], :root[data-theme="light"] { --gutter: 20px; }
         /* Who this is for: the page gutter carries the sides; cards and the side-ruled note get 20px */
         .x-for { padding-inline: 0; }
-        .x-for__why { padding-left: 20px; }
         .x-for__grid li { padding: 24px 20px 22px; }
         /* Between two worlds: the lattice becomes a frame (border), with 20px of plain sand inside it */
         .x-worlds__title { padding-inline: 20px; }
@@ -969,7 +980,6 @@
         .x-steps li { padding: 24px 20px; }
         .x-topics li { padding: 20px; }
         .x-thanks { padding: 24px 20px; }
-        .x-locked { padding: 40px 20px; }
         .x-foot { padding: 56px 20px 72px; }
       }
       /* Narrow phones: the wider gutters leave the bar less room, so the logo mark shrinks a touch to keep the wordmark whole */
@@ -977,16 +987,10 @@
         .x-top .x-mark { height: 24px; }
         .x-top .x-wordmark--logo { gap: 5px; }
       }
-      /* Phones (640px and below): logo mark only in the bar, a two-line headline, fewer ornament bands */
-      @media (max-width: 640px) {
+      /* Phones (below 600px): logo mark only in the bar, fewer ornament bands */
+      @media (max-width: 599px) {
         .x-top .x-wm-stack { display: none; }
         .x-top .x-wordmark { flex: 1; }
-        .hero h1.x-zig { margin: 0; text-align: left; }
-        .hero .x-zig__words { display: block; }
-        .hero .x-zig__words > span { display: inline; }
-        .hero .x-zig__words > span + span { margin-left: 0.26em; }
-        .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
-        .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
         .x-band::after { display: none; }
         .x-ridge { display: none; }
       }
@@ -1008,7 +1012,7 @@
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)) drop-shadow(0 0 10px rgb(233 196 106 / 0.35)) drop-shadow(0 0 18px rgb(42 36 32 / 0.25));
+        filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6)) drop-shadow(0 0 10px rgb(30 24 20 / 0.5)) drop-shadow(0 0 26px rgb(30 24 20 / 0.38));
         animation: x-tail-flow 14s ease-in-out infinite alternate, x-tail-drift 23s ease-in-out infinite alternate;
       }
       /* Fallback tone under the full-bleed photo: the light sky the headline actually sits on */
@@ -1020,23 +1024,37 @@
       @media (prefers-reduced-motion: reduce) {
         .hero .x-zig__tail { animation: none; background-position: 40% 30%, 35% 50%; }
       }
-      /* The Starter offer: four step cards in a row, price block, two buttons */
+      /* The Starter offer: one-column head, step cards (1 / 2 / 4 across), inclusions beside a price card */
       .x-offer { display: grid; gap: 24px; }
-      .x-offer .head { margin: 0; }
+      .x-offer > * + * { margin-top: 0; }
+      .x-offer .head { margin: 0; grid-template-columns: minmax(0, 1fr); }
+      .x-offer .head__sub { justify-self: start; text-align: left; max-width: 60ch; }
       .x-offer .head__eyebrow { color: var(--leather-dark); }
       .x-offer__eg, .x-offer__sub, .x-offer__note { font-size: var(--size-small); color: var(--text-secondary); margin: 0; }
       .x-offer .x-steps li { box-shadow: var(--card-shadow); }
-      @media (min-width: 900px) { .x-offer .x-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .x-offer .x-steps li { padding: 28px 24px; } }
+      .x-offer .x-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      @media (min-width: 600px) { .x-offer .x-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1100px) { .x-offer .x-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .x-offer .x-steps li { padding: 28px 24px; } }
+      .x-offer__buy { display: grid; gap: 24px; align-items: center; }
+      .x-offer__cta { display: grid; gap: 16px; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-l); background-image: linear-gradient(rgb(92 64 51 / 0.05), rgb(92 64 51 / 0.05)); box-shadow: var(--card-shadow); }
+      .x-offer__cta .x-offer__note { margin-top: -4px; }
+      @media (min-width: 900px) { .x-offer__buy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 64px); } }
       .x-offer__inc { margin: 0; max-width: 64ch; padding-left: 16px; border-left: 3px solid var(--clay); }
       .x-offer__price { display: grid; gap: 4px; }
       .x-offer__fig { margin: 0; font: var(--type-display); color: var(--ink); }
       .x-offer .x-actions { margin-top: 0; }
-      .x-offer .x-btn--soft { border-color: var(--leather); color: var(--ink); background: transparent; }
-      .x-offer .x-btn--soft:hover { background: rgb(139 94 60 / 0.08); }
       .x-offer__note a { color: var(--leather-dark); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); }
-      /* The bar only has room for the Offer link in the phone menu and on wide screens */
-      @media (min-width: 900px) and (max-width: 1279px) { .x-navlinks a[href="#offer"] { display: none; } }
-      @media (max-width: 599px) { .x-offer .x-actions { flex-direction: column; } .x-offer .x-actions .x-btn { width: 100%; } }
+      /* Small laptops (900-1099px): a tighter bar so all seven links, Offer included, fit beside the logo and the CTA */
+      @media (min-width: 900px) and (max-width: 1099px) {
+        .x-top.x-sticky { gap: 8px; }
+        .x-navlinks { gap: 0; }
+        .x-navlinks a { padding: 0 7px; font-size: 13px; letter-spacing: 0.06em; }
+        .x-top .x-btn--small { padding: 0 16px; font-size: 13px; }
+      }
+      /* Every section opens without the kit's hairline rule */
+      main .section { border-top: 0; }
+      /* What this is: the note carries the spacing; no second band of padding around it */
+      #scope { padding-block: clamp(8px, 2vw, 32px); }
     </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -1047,16 +1065,16 @@
     <meta property="og:title" content="Intersect Coaching | Coaching for Muslim American Men with Samer Al-Ani" />
     <meta property="og:description" content="Online one-on-one coaching for Muslim American men stuck between worlds: faith, family, marriage, career and identity. Book a free intro call with Samer Al-Ani." />
     <meta property="og:url" content="https://findyourintersect.com/" />
-    <meta property="og:image" content="https://findyourintersect.com/hero-two-worlds.png" />
+    <meta property="og:image" content="https://findyourintersect.com/hero-two-worlds.jpg" />
     <meta property="og:image:width" content="1376" />
     <meta property="og:image:height" content="768" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Intersect Coaching | Coaching for Muslim American Men with Samer Al-Ani" />
     <meta name="twitter:description" content="Online one-on-one coaching for Muslim American men stuck between worlds: faith, family, marriage, career and identity. Book a free intro call with Samer Al-Ani." />
-    <meta name="twitter:image" content="https://findyourintersect.com/hero-two-worlds.png" />
+    <meta name="twitter:image" content="https://findyourintersect.com/hero-two-worlds.jpg" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://findyourintersect.com/#website", "url": "https://findyourintersect.com/", "name": "Intersect Coaching", "inLanguage": "en", "publisher": {"@id": "https://findyourintersect.com/#business"}}, {"@type": "Person", "@id": "https://findyourintersect.com/#samer", "name": "Samer Al-Ani", "jobTitle": "Coach", "url": "https://findyourintersect.com/", "image": "https://findyourintersect.com/headshot-five-cultures-v6.png", "description": "Iraqi-American Muslim coach who lived half his life in America and half in Qatar. Coaches Muslim American men finding clarity between faith, family and life in America.", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University in Qatar"}, "knowsLanguage": ["English", "Arabic"], "knowsAbout": ["Muslim identity", "Living between two cultures", "Faith and doubt", "Marriage and relationships", "Work stress", "Immigrant and first-generation family dynamics", "Masculinity and emotions"]}, {"@type": "ProfessionalService", "@id": "https://findyourintersect.com/#business", "name": "Intersect Coaching", "alternateName": "Find Your Intersect", "url": "https://findyourintersect.com/", "logo": "https://findyourintersect.com/icon-512.png", "image": "https://findyourintersect.com/hero-two-worlds.png", "slogan": "I bring clarity to complex questions.", "description": "Online one-on-one coaching for Muslim men wanting clarity on how to live an aligned life in America: navigating careers, relationships, faith and interests between halal and haram, East and West, individualist and collectivist, this life and the afterlife. A non-judgmental space from an open, love-not-fear view of Islam. Coaching, not therapy.", "founder": {"@id": "https://findyourintersect.com/#samer"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "PeopleAudience", "audienceType": "Muslim American men", "suggestedGender": "male"}, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://findyourintersect.com/#intake", "name": "Online video calls (Google Meet)"}, "knowsAbout": ["Islamic coaching", "Muslim life coaching", "Coaching for Muslim men", "Faith, doubt and spiritual questions", "Marriage and relationships", "Stress and pressure at work or home", "Feeling stuck or lost", "Anger, grief or heaviness", "Bicultural and third-culture identity"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Coaching", "itemListElement": [{"@type": "Offer", "name": "Free intro call", "description": "30 minutes on Google Meet to see if we're a good fit.", "price": "0", "priceCurrency": "USD", "url": "https://findyourintersect.com/#intake"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "One-on-one online coaching", "serviceType": "Life coaching for Muslim men", "description": "Regular one-on-one online calls at a pace that works for you."}}]}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://findyourintersect.com/#website", "url": "https://findyourintersect.com/", "name": "Intersect Coaching", "inLanguage": "en", "publisher": {"@id": "https://findyourintersect.com/#business"}}, {"@type": "Person", "@id": "https://findyourintersect.com/#samer", "name": "Samer Al-Ani", "jobTitle": "Coach", "url": "https://findyourintersect.com/", "image": "https://findyourintersect.com/headshot-five-cultures-v6.webp", "description": "Iraqi-American Muslim coach who lived half his life in America and half in Qatar. Coaches Muslim American men finding clarity between faith, family and life in America.", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University in Qatar"}, "knowsLanguage": ["English", "Arabic"], "knowsAbout": ["Muslim identity", "Living between two cultures", "Faith and doubt", "Marriage and relationships", "Work stress", "Immigrant and first-generation family dynamics", "Masculinity and emotions"]}, {"@type": "ProfessionalService", "@id": "https://findyourintersect.com/#business", "name": "Intersect Coaching", "alternateName": "Find Your Intersect", "url": "https://findyourintersect.com/", "logo": "https://findyourintersect.com/icon-512.png", "image": "https://findyourintersect.com/hero-two-worlds.jpg", "slogan": "I bring clarity to complex questions.", "description": "Online one-on-one coaching for Muslim men wanting clarity on how to live an aligned life in America: navigating careers, relationships, faith and interests between halal and haram, East and West, individualist and collectivist, this life and the afterlife. A non-judgmental space from an open, love-not-fear view of Islam. Coaching, not therapy.", "founder": {"@id": "https://findyourintersect.com/#samer"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "PeopleAudience", "audienceType": "Muslim American men", "suggestedGender": "male"}, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://findyourintersect.com/#intake", "name": "Online video calls (Google Meet)"}, "knowsAbout": ["Islamic coaching", "Muslim life coaching", "Coaching for Muslim men", "Faith, doubt and spiritual questions", "Marriage and relationships", "Stress and pressure at work or home", "Feeling stuck or lost", "Anger, grief or heaviness", "Bicultural and third-culture identity"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Coaching", "itemListElement": [{"@type": "Offer", "name": "Free intro call", "description": "30 minutes on Google Meet to see if we're a good fit.", "price": "0", "priceCurrency": "USD", "url": "https://findyourintersect.com/#intake"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "One-on-one online coaching", "serviceType": "Life coaching for Muslim men", "description": "Regular one-on-one online calls at a pace that works for you."}}, {"@type": "Offer", "name": "Find Your Intersect: Starter", "description": "In four weeks, get clear on one place you feel pulled between two sides, and leave with a way forward you actually believe in. Four weekly one-on-one video calls (about 60 minutes), a short reflection prompt between sessions, and a one-page written summary of your Intersect.", "price": "1000", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://findyourintersect.com/#offer", "itemOffered": {"@type": "Service", "name": "Find Your Intersect: Starter", "serviceType": "Four-week coaching program for Muslim men"}}]}}]}</script>
   </head>
   <body>
     <div class="x-intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Intersect Coaching">
@@ -1145,7 +1163,7 @@
           <li><a href="#worlds">Two worlds</a></li>
           <li><a href="#faith">Faith</a></li>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#scope">What this is</a></li>
+          <li><a href="#scope">Scope</a></li>
           <li><a href="#offer">Offer</a></li>
         </ul>
         <a class="x-btn x-btn--small" href="#intake">Free intro call</a>
@@ -1153,7 +1171,7 @@
 
       <main class="main">
         <section class="hero">
-          <img class="hero__img" src="hero-two-worlds.png" alt="Smooth desert dunes under a soft dusk sky, meeting a hazy pine ridge on the right" />
+          <img class="hero__img" src="hero-two-worlds.jpg" alt="Smooth desert dunes under a soft dusk sky, meeting a hazy pine ridge on the right" />
           <div class="x-sky" aria-hidden="true">
             <div class="x-sky__edge x-sky__edge--sand"></div>
             <div class="x-sky__edge x-sky__edge--pine"></div>
@@ -1205,19 +1223,19 @@
           <p class="x-flips-hint">Tap a card</p>
           </div>
           <ul class="x-flips" aria-label="Thoughts, and the question I'd ask">
-            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">“I'm not a good enough Muslim.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What does it mean to be good enough, and how will you know when you are?</span></span></span></button></li>
-            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote x-flip--long">“A man should just suck it up and figure it out.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What if just sucking it up was the very thing stopping you from figuring it out?</span></span></span></button></li>
-            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">“I have to choose between my family's way and my own.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q">What would it look like to honor both?</span></span></span></button></li>
-            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">“I should have figured this out by now.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What identity are you holding that allows for that shame-based thinking?</span></span></span></button></li>
-            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">“My doubts mean my faith is broken.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q">Can’t faith only exist within doubt?</span></span></span></button></li>
-            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote x-flip--long">“I lose control over my emotions and hurt people.”</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What would you do with your emotions if you didn’t control them?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">"I'm not a good enough Muslim."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What does it mean to be good enough, and how will you know when you are?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote x-flip--long">"A man should just suck it up and figure it out."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What if just sucking it up was the very thing stopping you from figuring it out?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">"I have to choose between my family's way and my own."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q">What would it look like to honor both?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">"I should have figured this out by now."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What identity are you holding that allows for that shame-based thinking?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--desert" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote">"My doubts mean my faith is broken."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q">Can't faith only exist within doubt?</span></span></span></button></li>
+            <li><button type="button" class="x-flip x-flip--forest" aria-pressed="false"><span class="x-flip__inner"><span class="x-flip__face x-flip__front"><span class="x-flip__quote x-flip--long">"I lose control over my emotions and hurt people."</span></span><span class="x-flip__face x-flip__back"><span class="x-flip__eyebrow">The question I'd ask</span><span class="x-flip__q x-flip--long">What would you do with your emotions if you didn't control them?</span></span></span></button></li>
           </ul>
         </section>
 
         <section class="x-panel x-desert x-band" id="about" aria-labelledby="about-h">
           <div class="x-about">
             <figure class="x-about__photo">
-              <img src="headshot-five-cultures-v6.png" alt="Samer in a thobe, ihram at umrah, a flannel shirt, a suit, and a kurta" width="2533" height="829" />
+              <img src="headshot-five-cultures-v6.webp" alt="Samer in a thobe, ihram at umrah, a flannel shirt, a suit, and a kurta" width="2533" height="829" />
             </figure>
             <div>
               <h2 id="about-h">About me</h2>
@@ -1226,10 +1244,10 @@
                 things through, and even my own therapist has called me a natural listener.
               </p>
               <p>
-                I am an Iraqi-American Muslim and lived half my life in America and half my life in Qatar. I can hold difficult feelings, complex ideas, and seemingly-contradictory stances. Whoever you are, I welcome you into my space as you are.
+                I am an Iraqi-American Muslim and lived half my life in America and half my life in Qatar. I can hold difficult feelings, complex ideas, and seemingly contradictory stances. Whoever you are, I welcome you into my space as you are.
               </p>
               <p>
-                What matters to me is honesty, grace, and non-judgement. I am often the one who believes in someone before they believe in themselves. Allah has breathed his spirit into all of us, hasn’t he?
+                What matters to me is honesty, grace, and non-judgment. I am often the one who believes in someone before they believe in themselves. Allah has breathed his spirit into all of us, hasn't he?
               </p>
             </div>
           </div>
@@ -1268,9 +1286,9 @@
               <span class="x-jm__label" data-label-years="1988" style="left: 87.88%; top: 50.39%; transform: translate(calc(-100% - 12px), -50%)" aria-hidden="true">Iraq</span>
               <span class="x-jm__label" data-label-years="1988 1998 2005 2020 2025" style="left: 16.24%; top: 43.01%; transform: translate(-50%, 11px)" aria-hidden="true">Virginia</span>
               <span class="x-jm__label" data-label-years="2005 2020" style="left: 92.06%; top: 64.45%; transform: translate(-60%, 11px)" aria-hidden="true">Qatar</span>
-              <span class="x-jm__tag x-jm__tag--1" data-years="1988" style="--c: var(--saddle); left: 52.03%; top: 17.37%" aria-hidden="true">1988</span>
-              <span class="x-jm__tag x-jm__tag--2" data-years="2005" style="--c: var(--clay-c); left: 46.5%; top: 31.52%" aria-hidden="true">2005</span>
-              <span class="x-jm__tag x-jm__tag--3" data-years="2020" style="--c: var(--forest-c); left: 62.62%; top: 47.28%" aria-hidden="true">2020</span>
+              <span class="x-jm__tag x-jm__tag--1 x-jm__tag--above" data-years="1988" style="--c: var(--saddle); left: 52.03%; top: 17.37%" aria-hidden="true">1988</span>
+              <span class="x-jm__tag x-jm__tag--2 x-jm__tag--above" data-years="2005" style="--c: var(--clay-c); left: 40.44%; top: 31.67%" aria-hidden="true">2005</span>
+              <span class="x-jm__tag x-jm__tag--3 x-jm__tag--below" data-years="2020" style="--c: var(--forest-c); left: 62.62%; top: 47.28%" aria-hidden="true">2020</span>
             </figure>
             <ol class="x-tl__list" aria-label="Life timeline">
               <li class="x-tl__item x-tl--saddle"><span class="x-tl__year">1988</span><span class="x-tl__dot" aria-hidden="true"></span><span class="x-tl__label">My parents moved from Iraq to America</span></li>
@@ -1286,13 +1304,13 @@
           <h2 id="faith-h">How I see faith</h2>
           <blockquote class="x-faith__quote">
             <p class="x-faith__ar" dir="rtl" lang="ar">سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ ۗ أَوَلَمْ يَكْفِ بِرَبِّكَ أَنَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ</p>
-            <p>“We will show them Our signs in the universe and within themselves until it becomes clear to them that this ˹Quran˺ is the truth. Is it not enough that your Lord is a Witness over all things?”</p>
+            <p>"We will show them Our signs in the universe and within themselves until it becomes clear to them that this ˹Quran˺ is the truth. Is it not enough that your Lord is a Witness over all things?"</p>
             <footer class="x-faith__cite">Fussilat 41:53 · The Clear Quran, trans. Mustafa Khattab</footer>
           </blockquote>
           <div class="x-faith__body">
-            <p>While it may have some value, treating Islam as a checklist of rules and tasks is often a protection from the complexity of life-- which is where the Truth is.</p>
+            <p>While it may have some value, treating Islam as a checklist of rules and tasks is often a protection from the complexity of life, which is where the Truth is.</p>
             <p>Islam answered an age of ignorance with knowledge, guidance and revelation, and that is what brings real peace into a life. I believe it is ignorance of ourselves and Allah that results in our suffering.</p>
-            <p>This is why understanding ourselves beyond just the roles we fill is necessary to living a full life and afterlife. I’m here to help you do that.</p>
+            <p>This is why understanding ourselves beyond just the roles we fill is necessary to living a full life and afterlife. I'm here to help you do that.</p>
           </div>
         </section>
 
@@ -1318,7 +1336,7 @@
             <li>
               <span class="x-steps__num" aria-hidden="true">1</span>
               <h3>Complete the short intake form</h3>
-              <p>Tell me a little about who you are, what you are looking for, and what’s on your mind.</p>
+              <p>Tell me a little about who you are, what you are looking for, and what's on your mind.</p>
             </li>
             <li>
               <span class="x-steps__num" aria-hidden="true">2</span>
@@ -1335,9 +1353,9 @@
         </section>
 
         <section class="section x-desert" id="scope" aria-labelledby="scope-h">
-          <div class="x-note x-band">
+          <div class="x-note">
             <h2 id="scope-h">What this is, and what it isn't</h2>
-            <p>This is a space for you to find your own answers to life’s difficult questions. I want you to find clarity and take action once you have it. Once you have found your own Intersect, you have graduated.</p>
+            <p>This is a space for you to find your own answers to life's difficult questions. I want you to find clarity and take action once you have it. Once you have found your own Intersect, you have graduated.</p>
             <p>I'm a coach, not a licensed therapist or counselor. This is not therapy, medical care, or a substitute for professional mental health treatment.</p>
           </div>
         </section>
@@ -1353,7 +1371,7 @@
             <li>
               <span class="x-steps__num" aria-hidden="true">1</span>
               <h3>Name it</h3>
-              <p>Pin down the exact intersect and what's really at stake on each side.</p>
+              <p>Pin down the exact Intersect and what's really at stake on each side.</p>
             </li>
             <li>
               <span class="x-steps__num" aria-hidden="true">2</span>
@@ -1371,15 +1389,19 @@
               <p>Concrete next steps and how you'll handle the pushback.</p>
             </li>
           </ol>
-          <p class="x-offer__inc">Four weekly 1:1 video calls (about 60 minutes), a short reflection prompt between sessions, and a one-page written summary of your Intersect.</p>
-          <div class="x-offer__price">
-            <p class="x-offer__fig">$1,000</p>
-            <p class="x-offer__sub">Pay in full, or split it into payments at checkout with Klarna or Affirm.</p>
+          <div class="x-offer__buy">
+            <p class="x-offer__inc">Four weekly one-on-one video calls (about 60 minutes), a short reflection prompt between sessions, and a one-page written summary of your Intersect.</p>
+            <div class="x-offer__cta">
+              <div class="x-offer__price">
+                <p class="x-offer__fig">$1,000</p>
+                <p class="x-offer__sub">Pay in full, or split it into payments at checkout with Klarna or Affirm.</p>
+              </div>
+              <div class="x-actions">
+                <a class="x-btn x-prime" id="pay-full" href="https://buy.stripe.com/28EfZj8d5akjbQReTB9ws00">Enroll · $1,000</a>
+              </div>
+              <p class="x-offer__note">Not sure yet? <a href="#intake">Start with a free intro call.</a></p>
+            </div>
           </div>
-          <div class="x-actions">
-            <a class="x-btn x-prime" id="pay-full" href="https://buy.stripe.com/28EfZj8d5akjbQReTB9ws00">Enroll · $1,000</a>
-          </div>
-          <p class="x-offer__note">Not sure yet? <a href="#intake">Start with a free intro call.</a></p>
         </section>
 
         <section class="x-panel x-dark x-forest-edge x-edge-dune x-pines" id="intake" aria-labelledby="intake-h">
@@ -1468,6 +1490,7 @@
             <li><a href="#faith">Faith</a></li>
             <li><a href="#how">How it works</a></li>
             <li><a href="#scope">What this is</a></li>
+            <li><a href="#offer">Offer</a></li>
             <li><a href="#intake">Free intro call</a></li>
           </ul>
         </nav>
@@ -2235,7 +2258,7 @@
     </script>
     <script>
       // Offer buttons: open Stripe (or any https) links in a new tab.
-      ["pay-full", "pay-session"].forEach(function (id) {
+      ["pay-full"].forEach(function (id) {
         var a = document.getElementById(id);
         if (a && (a.getAttribute("href") || "").indexOf("https://") === 0) {
           a.target = "_blank";
