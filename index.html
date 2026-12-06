@@ -1068,6 +1068,107 @@
       main .section { border-top: 0; }
       /* What this is: the note carries the spacing; no second band of padding around it */
       #scope { padding-block: clamp(8px, 2vw, 32px); }
+
+      /* ---------- Phones (below 600px): a shorter page ----------
+         Swipe rows (native overflow-x + scroll-snap, no scroll-jacking), read-more folds, a tap-to-open Scope row,
+         half the section padding and ornament heights, a shorter hero, and a sticky intro-call bar.
+         The hints, buttons and bar are added by script only while this width matches, so wider layouts keep their DOM. */
+      .x-swipe-hint, .x-more, .x-scope-toggle, .x-mbar { display: none; }
+      @media (max-width: 599px) {
+        /* Swipe rows: each card about 85% wide so the next one peeks in; the row runs to the screen edge */
+        .x-for ul.x-for__grid, .x-clarity ul.x-flips, #how ol.x-steps, #offer ol.x-steps, #worlds ol.x-tl__list {
+          display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+          scroll-snap-type: x mandatory; scroll-padding-inline: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+          margin-inline: -20px; padding: 6px 20px 20px; max-width: none;
+        }
+        .x-for ul.x-for__grid::-webkit-scrollbar, .x-clarity ul.x-flips::-webkit-scrollbar, #how ol.x-steps::-webkit-scrollbar, #offer ol.x-steps::-webkit-scrollbar, #worlds ol.x-tl__list::-webkit-scrollbar { display: none; }
+        .x-for ul.x-for__grid > li, .x-clarity ul.x-flips > li, #how ol.x-steps > li, #offer ol.x-steps > li { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+        .x-for ul.x-for__grid { margin-top: 0; }
+        /* Flip circles one at a time, a touch smaller */
+        .x-clarity ul.x-flips > li { justify-content: center; }
+        .x-clarity .x-flip { width: min(100%, 240px); }
+        /* Timeline captions: year, dot and caption stacked; each item draws its own stretch of the line */
+        #worlds ol.x-tl__list { gap: 0; }
+        #worlds ol.x-tl__list::before { display: none; }
+        #worlds .x-tl__item { flex: 0 0 72%; min-width: 0; scroll-snap-align: start; grid-template-columns: 1fr; grid-template-rows: 30px 16px auto; row-gap: 8px; justify-items: center; text-align: center; padding-inline: 8px; }
+        #worlds .x-tl__item::after { content: ""; position: absolute; left: 0; right: 0; top: 45px; height: 2px; background: var(--dot); }
+        #worlds .x-tl__item:first-child::after { left: 50%; }
+        #worlds .x-tl__item:last-child::after { right: 50%; }
+        #worlds .x-tl__year { grid-column: 1; grid-row: 1; line-height: 30px; }
+        #worlds .x-tl__dot { grid-column: 1; grid-row: 2; margin-top: 0; }
+        #worlds .x-tl__label { grid-column: 1; grid-row: 3; max-width: 22ch; padding-top: 2px; }
+        /* Journey map shown smaller */
+        #worlds .x-jm { width: 86%; margin: 0 auto 12px; }
+        /* Swipe hint, in the shared eyebrow style */
+        .x-swipe-hint { display: block; justify-self: stretch; margin: 0 0 -10px !important; text-align: right; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--text-secondary); }
+
+        /* Read-more folds: About, How I see faith, What we might talk about (full text stays in the page) */
+        .x-fold:not(.is-open) .x-fold-rest { display: none; }
+        .x-more {
+          display: inline-flex; align-items: center; justify-self: start; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; cursor: pointer;
+          font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--leather-dark);
+          text-decoration: underline; text-underline-offset: 4px;
+        }
+        .x-more:focus-visible, .x-scope-toggle:focus-visible { outline: 2px solid #b9774e; outline-offset: 3px; border-radius: 4px; }
+        main .section > .x-more { margin-top: 8px; }
+        .x-topics { gap: 10px; }
+        .x-topics li { padding: 14px 16px; }
+
+        /* What this is, and what it isn't: one tap-to-open row */
+        .x-note.x-fold--row { position: relative; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 14px; padding-block: 16px; }
+        .x-note.x-fold--row > p { grid-column: 1 / -1; }
+        .x-note.x-fold--row:not(.is-open) > p { display: none; }
+        .x-note.x-fold--row h2 { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.25; }
+        .x-scope-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid rgb(139 94 60 / 0.45); border-radius: 50%; background: none; color: var(--leather-dark); cursor: pointer; }
+        .x-scope-toggle svg { width: 20px; height: 20px; transition: transform var(--dur-quick, 0.2s) ease; }
+        .x-note.is-open .x-scope-toggle svg { transform: rotate(180deg); }
+        .x-note.x-fold--row:not(.is-open) .x-scope-toggle::after { content: ""; position: absolute; inset: 0; }
+
+        /* Half the vertical padding, and half-height ornament bands */
+        main .section { padding-block: 20px 8px; }
+        main #scope { padding-block: 4px; }
+        main .x-band { padding-block: 36px; }
+        .x-band::before, .x-band::after { height: 16px; background-size: 20px 16px; }
+        .x-band::before { top: 9px; }
+        .x-band::after { bottom: 9px; }
+        main .x-for { padding-block: 24px 16px; }
+        main .x-clarity { padding-block: 20px 12px; }
+        main .x-dark { padding-block: 24px; }
+        main #how.x-forest-edge { padding-top: 48px; }
+        .x-panel:not(.x-band):not(.x-dark), .x-note { padding-block: 14px; }
+        .x-faith { margin-top: 12px; }
+        .x-worlds__title { padding-top: 28px; padding-bottom: 12px; }
+        .x-worlds__sand { border-width: 12px 16px 16px; }
+        .x-worlds__forest { padding-top: 40px; padding-bottom: 64px; }
+        .x-tl { padding-top: 16px; padding-bottom: 20px; }
+
+        /* Shorter hero so the next section peeks in */
+        .hero { min-height: max(480px, 80vh); min-height: max(480px, 80svh); }
+        /* Tail: the same darker forest/sand/gold blend and tight dark shadow as desktop (no outline, stroke, box or pill) */
+        .hero .x-zig__tail {
+          background-image:
+            linear-gradient(200deg, rgb(42 36 32 / 0) 0%, rgb(42 36 32 / 0.25) 22%, rgb(42 36 32 / 0) 42%, rgb(116 80 16 / 0.3) 62%, rgb(116 80 16 / 0) 80%, rgb(92 63 36 / 0.3) 100%),
+            linear-gradient(100deg, #263421 0%, #35412C 7%, #5C3F24 16%, #6E4C10 24%, #6A3F22 31%, #3A442C 39%, #263421 46%, #474A30 54%, #5C3F24 62%, #6E4C10 70%, #6A3F22 76%, #3A442C 85%, #263421 92%, #5C3F24 100%);
+          filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 4px rgb(20 16 12 / 0.35));
+        }
+
+        /* Sticky intro-call bar; hidden while the intake section or the intro overlay is showing */
+        .x-mbar {
+          display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+          padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+          background: linear-gradient(to top, rgb(243 236 223 / 0.97) 72%, rgb(243 236 223 / 0));
+          transition: transform 0.3s var(--ease-out), visibility 0s linear 0s;
+        }
+        .x-mbar .x-btn { width: 100%; min-height: 48px; box-shadow: 0 4px 14px rgb(42 36 32 / 0.28); }
+        .x-mbar.is-hidden { transform: translateY(115%); visibility: hidden; transition: transform 0.3s var(--ease-out), visibility 0s linear 0.3s; }
+        /* The footer clears the bar */
+        .x-foot { padding-bottom: calc(72px + 68px + env(safe-area-inset-bottom, 0px)); }
+      }
+      @media (max-width: 599px) and (prefers-reduced-motion: reduce) {
+        .x-mbar, .x-mbar.is-hidden { transition: none; }
+        .x-scope-toggle svg { transition: none; }
+        .x-for ul.x-for__grid, .x-clarity ul.x-flips, #how ol.x-steps, #offer ol.x-steps, #worlds ol.x-tl__list { scroll-behavior: auto; }
+      }
     </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -2278,6 +2379,133 @@
           a.rel = "noopener";
         }
       });
+    </script>
+    <script>
+      // Phones only (<=599px): swipe hints, read-more folds, the Scope row and the sticky intro-call bar.
+      // Everything here is added while the phone width matches and removed when it doesn't, so wider layouts keep their DOM.
+      (function () {
+        if (!window.matchMedia) return;
+        var mq = window.matchMedia("(max-width: 599px)");
+        var added = [], marked = [], io = null, mo = null;
+        function make(tag, cls, text) { var e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
+        function hint(row) {
+          if (!row || !row.parentNode) return;
+          var p = make("p", "x-swipe-hint", "Swipe \u2192");
+          p.setAttribute("aria-hidden", "true");
+          row.parentNode.insertBefore(p, row);
+          added.push(p);
+        }
+        function ids(els, key) {
+          return els.map(function (r, i) {
+            if (!r.id) { r.id = "x-more-" + key + "-" + i; r.setAttribute("data-x-gen-id", ""); }
+            return r.id;
+          }).join(" ");
+        }
+        function fold(box, rest, after, key) {
+          if (!box || !after || !rest.length) return;
+          rest.forEach(function (r) { r.classList.add("x-fold-rest"); marked.push(r); });
+          box.classList.add("x-fold"); marked.push(box);
+          var b = make("button", "x-more", "Read more");
+          b.type = "button";
+          b.setAttribute("aria-expanded", "false");
+          b.setAttribute("aria-controls", ids(rest, key));
+          b.addEventListener("click", function () {
+            var open = !box.classList.contains("is-open");
+            box.classList.toggle("is-open", open);
+            b.setAttribute("aria-expanded", open ? "true" : "false");
+            b.textContent = open ? "Show less" : "Read more";
+          });
+          after.parentNode.insertBefore(b, after.nextSibling);
+          added.push(b);
+        }
+        function on() {
+          var q = function (s) { return document.querySelector(s); };
+          var qa = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+          // Swipe rows
+          hint(q(".x-for .x-for__grid"));
+          hint(q(".x-clarity .x-flips"));
+          hint(q("#how .x-steps"));
+          hint(q("#offer .x-steps"));
+          hint(q("#worlds .x-tl__list"));
+          // Read-more folds: first paragraph (or first three topics) stays, the rest opens on request
+          var about = q("#about .x-about > div");
+          var aboutP = qa("#about .x-about > div > p");
+          fold(about, aboutP.slice(1), aboutP[aboutP.length - 1], "about");
+          var faithP = qa("#faith .x-faith__body > p");
+          fold(q("#faith"), faithP.slice(1), q("#faith .x-faith__body"), "faith");
+          var topics = qa("#topics .x-topics > li");
+          fold(q("#topics"), topics.slice(3), q("#topics .x-topics"), "topics");
+          // What this is, and what it isn't: one tap-to-open row
+          var note = q("#scope .x-note"), h = note && note.querySelector("h2");
+          if (note && h) {
+            var ps = qa("#scope .x-note > p");
+            note.classList.add("x-fold", "x-fold--row"); marked.push(note);
+            var t = make("button", "x-scope-toggle");
+            t.type = "button";
+            if (h.id) t.setAttribute("aria-labelledby", h.id);
+            t.setAttribute("aria-expanded", "false");
+            t.setAttribute("aria-controls", ids(ps, "scope"));
+            t.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+            t.addEventListener("click", function () {
+              var open = !note.classList.contains("is-open");
+              note.classList.toggle("is-open", open);
+              t.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            h.parentNode.insertBefore(t, h.nextSibling);
+            added.push(t);
+          }
+          // Sticky intro-call bar
+          var bar = make("div", "x-mbar");
+          bar.id = "x-mbar";
+          var a = make("a", "x-btn x-prime", "Free intro call");
+          a.href = "#intake";
+          bar.appendChild(a);
+          document.body.appendChild(bar);
+          added.push(bar);
+          var intake = document.getElementById("intake"), intro = document.getElementById("intro");
+          var inIntake = false, introOn = !!(intro && !intro.hidden);
+          function upd() {
+            var hide = inIntake || introOn;
+            bar.classList.toggle("is-hidden", hide);
+            if (hide) { bar.setAttribute("inert", ""); bar.setAttribute("aria-hidden", "true"); }
+            else { bar.removeAttribute("inert"); bar.removeAttribute("aria-hidden"); }
+          }
+          if ("IntersectionObserver" in window) {
+            io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (e.target === intake) inIntake = e.isIntersecting;
+                else if (e.target === intro) introOn = e.isIntersecting && !intro.hidden;
+              });
+              upd();
+            });
+            if (intake) io.observe(intake);
+            if (intro) io.observe(intro);
+          }
+          if (intro && "MutationObserver" in window) {
+            mo = new MutationObserver(function () { if (intro.hidden) { introOn = false; upd(); } });
+            mo.observe(intro, { attributes: true, attributeFilter: ["hidden"] });
+          }
+          upd();
+        }
+        function off() {
+          if (io) { io.disconnect(); io = null; }
+          if (mo) { mo.disconnect(); mo = null; }
+          added.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+          marked.forEach(function (m) {
+            m.classList.remove("x-fold", "x-fold--row", "x-fold-rest", "is-open");
+            if (m.hasAttribute("data-x-gen-id")) { m.removeAttribute("id"); m.removeAttribute("data-x-gen-id"); }
+          });
+          added = []; marked = [];
+          ["#scope .x-note > p", "#about .x-about > div > p", "#faith .x-faith__body > p", "#topics .x-topics > li"].forEach(function (s) {
+            Array.prototype.forEach.call(document.querySelectorAll(s), function (r) {
+              if (r.hasAttribute("data-x-gen-id")) { r.removeAttribute("id"); r.removeAttribute("data-x-gen-id"); }
+            });
+          });
+        }
+        function sync() { off(); if (mq.matches) on(); }
+        if (mq.addEventListener) mq.addEventListener("change", sync); else if (mq.addListener) mq.addListener(sync);
+        sync();
+      })();
     </script>
   </body>
 </html>
