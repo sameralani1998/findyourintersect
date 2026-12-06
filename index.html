@@ -222,8 +222,9 @@
       .x-zig__tail { position: relative; z-index: 1; margin: 0; text-align: center; font-size: clamp(40px, 3.6vw, 48px); line-height: 1.15; letter-spacing: 0; }
       .x-tail__sand, .x-tail__forest { white-space: nowrap; font-weight: inherit; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
       .x-tail__sand, .x-tail__forest { font-family: inherit; font-weight: inherit; color: #FFFFFF; }
-      /* The tail sits outside the h1, so it carries the h1's family and weight for its spans to inherit: Bitter 700 here, El Messiri 600 at 1100px and up */
-      .x-zig__tail { font-family: var(--slab); font-weight: 700; }
+      /* The hero headline and its tail use El Messiri 600 at every width; the tail carries the family and weight for its spans to inherit */
+      .hero h1.x-zig { font-family: var(--messiri); font-weight: 600; letter-spacing: 0; }
+      .x-zig__tail { font-family: var(--messiri); font-weight: 600; }
       @media (max-width: 599px) {
         .hero h1.x-zig { font-size: clamp(30px, 10vw, 42px); padding-inline: 4px; }
         .x-zig__tail { font-size: clamp(28px, 8vw, 32px); }
