@@ -973,6 +973,19 @@
         .x-top .x-mark { height: 24px; }
         .x-top .x-wordmark--logo { gap: 5px; }
       }
+      /* Phones (640px and below): logo mark only in the bar, a two-line headline, fewer ornament bands */
+      @media (max-width: 640px) {
+        .x-top .x-wm-stack { display: none; }
+        .x-top .x-wordmark { flex: 1; }
+        .hero h1.x-zig { margin: 0; text-align: left; }
+        .hero .x-zig__words { display: block; }
+        .hero .x-zig__words > span { display: inline; }
+        .hero .x-zig__words > span + span { margin-left: 0.26em; }
+        .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
+        .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
+        .x-band::after { display: none; }
+        .x-ridge { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -1051,7 +1064,7 @@
     </script>
     <div class="page" id="top">
       <header class="x-top x-pines x-sticky" id="site-nav">
-        <a class="x-wordmark x-wordmark--logo" href="#top"><img class="x-mark" src="intersect-mark.svg" alt="" aria-hidden="true" /><span class="x-wm-stack"><span data-brand>Intersect</span><span class="x-wm-sub">Coaching</span></span></a>
+        <a class="x-wordmark x-wordmark--logo" href="#top" aria-label="Intersect Coaching, back to top"><img class="x-mark" src="intersect-mark.svg" alt="" aria-hidden="true" /><span class="x-wm-stack"><span data-brand>Intersect</span><span class="x-wm-sub">Coaching</span></span></a>
         <button class="x-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
           <svg class="x-i-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           <svg class="x-i-close" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
