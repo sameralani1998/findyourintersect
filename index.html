@@ -885,11 +885,11 @@
           padding-block: 0 24px;
           padding-inline: max(var(--gutter), calc(50vw - var(--page-max) / 2 + var(--gutter)));
           grid-template-columns: minmax(0, 1fr);
-          grid-template-areas: "q" "a" "." "btn" ".";
+          grid-template-areas: "q" "." "a" "btn" ".";
           grid-template-rows:
             minmax(calc(33.75vw - 0.8 * var(--split-a)), auto)
+            max(16px, calc(11.25vw - 26px - 0.2 * var(--split-a) - 18px))
             auto
-            max(24px, calc(11.25vw - 26px - 0.2 * var(--split-a)))
             auto
             minmax(24px, 1fr);
         }
@@ -905,8 +905,8 @@
         .hero .x-zig__words > span:nth-child(3) { margin-left: 0; }
         .hero .x-zig__words > span:nth-child(2)::after { content: "\A"; white-space: pre; }
         .hero .x-zig__tail {
-          grid-area: a; justify-self: end; display: flex; justify-content: flex-end; align-items: baseline; column-gap: 0.25em;
-          text-align: right; font-size: var(--split-a); line-height: 1;
+          grid-area: a; justify-self: center; display: flex; justify-content: center; align-items: baseline; column-gap: 0.25em;
+          text-align: center; margin-bottom: 18px; font-size: var(--split-a); line-height: 1;
           font-family: var(--messiri); font-weight: 600;
         }
         .hero .x-hero-foot .x-actions { grid-area: btn; justify-self: center; justify-content: center; align-self: center; }
