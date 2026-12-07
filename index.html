@@ -1157,6 +1157,11 @@
         .x-for ul.x-for__grid, .x-clarity ul.x-flips, #how ol.x-steps, #offer ol.x-steps, #worlds ol.x-tl__list { scroll-behavior: auto; }
         #worlds .x-jm [data-years], #worlds .x-jm__label { transition: none; }
       }
+          /* Between two worlds: poster scene atop each side, embroidered patch on its lower corner (Dec 7 2026) */
+      .x-scene { position: relative; margin: 0 0 40px; width: 100%; max-width: 560px; justify-self: start; }
+      .x-scene > img:first-child { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgb(42 36 32 / 0.22); }
+      .x-patch { position: absolute; width: clamp(88px, 24%, 128px); height: auto; bottom: -36px; left: 16px; filter: drop-shadow(0 4px 8px rgb(42 36 32 / 0.35)); }
+      @media (min-width: 761px) { .x-worlds__sand .x-scene { justify-self: end; } .x-worlds__sand .x-patch { left: auto; right: 16px; } }
     </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -1360,11 +1365,11 @@
             <h2 id="worlds-h"><span class="x-w-sand">Between</span> <span class="x-w-forest">two worlds</span></h2>
           </div>
           <div class="x-worlds__sand">
-            <p class="x-tag"><span>Iraqi Heritage,<br />Raised in Qatar</span></p>
+            <figure class="x-scene"><img src="worlds-desert-scene.webp" width="1200" height="704" alt="" loading="lazy" decoding="async" /><img class="x-patch" src="worlds-desert-patch.webp" width="320" height="324" alt="Iraqi Heritage, Raised in Qatar" loading="lazy" decoding="async" /></figure>
             <p>While I was born in America to Iraqi parents, my formative years were spent in Qatar. Qatar hosted a wide diaspora of Muslims from many different countries across the Eastern world, blessing me with close friends and international travels that exposed me to different flavors of Islam.</p>
           </div>
           <div class="x-worlds__forest">
-            <p class="x-tag"><span>First-Generation<br />American</span></p>
+            <figure class="x-scene"><img src="worlds-forest-scene.webp" width="1200" height="704" alt="" loading="lazy" decoding="async" /><img class="x-patch" src="worlds-forest-patch.webp" width="320" height="324" alt="First-Generation American" loading="lazy" decoding="async" /></figure>
             <p>My dad was the oldest of 12 siblings and the only one to come to America. I understand how it feels to carry the weight of such generational changes that immigrant families often face.</p>
           </div>
           <div class="x-tl">
