@@ -677,6 +677,10 @@
       .x-for__grid li { position: relative; overflow: hidden; border-top: 0; padding-top: 26px; transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), opacity 0.7s var(--ease-out) var(--d, 0s), translate 0.7s var(--ease-out) var(--d, 0s); }
       .x-for__grid li::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--clay); transition: filter 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
       .x-for__grid li:nth-child(even)::before { background: var(--clay); }
+      .x-for__grid li:nth-child(even) { background: #2f3e2c; color: #f3ecdf; }
+      .x-for__grid li:nth-child(even) h3 { color: #e8dcc6; }
+      .x-for__grid li:nth-child(even) p { color: rgb(243 236 223 / 0.85); }
+      .x-for__grid li:nth-child(even)::before { background: #D4A23C; }
       .x-for__grid li:hover, .x-for__grid li:focus-within { transform: translateY(-4px); box-shadow: var(--card-shadow), 0 14px 28px rgb(36 25 19 / 0.12); }
       .x-for__grid li:hover::before, .x-for__grid li:focus-within::before { filter: brightness(1.2); box-shadow: 0 0 12px rgb(185 119 78 / 0.55); }
 
@@ -756,6 +760,7 @@
       .x-braid__lines path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset 0.45s var(--ease-out); }
       .x-braid__lens { opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: center; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
       .x-braid__lens.is-on { opacity: 0.95; transform: scale(1); }
+      @media (min-width: 761px) { .x-worlds__sand { text-align: right; justify-items: end; } .x-worlds__sand .x-tag { justify-self: end; } }
       @media (min-width: 1260px) { .x-braid { display: block; } .x-braid.is-off { display: none; } }
       @media (prefers-reduced-motion: reduce) {
         .x-braid__lines path, .x-braid__lens { transition: none; }
@@ -850,7 +855,7 @@
         .x-clarity .x-flips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
         /* About: photo strip (7/12) beside the text (5/12) */
-        .x-about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; column-gap: clamp(40px, 4.5vw, 80px); }
+        .x-about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(40px, 4.5vw, 80px); }
         .x-about__photo { width: 100%; margin: 0; }
 
         /* Between two worlds: wider map and timeline */
@@ -863,7 +868,9 @@
         .x-faith { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
         .x-faith > h2, .x-note > h2 { grid-column: 1 / -1; }
         .x-faith > .x-faith__quote { grid-column: 1; }
-        .x-faith > .x-faith__body { grid-column: 2; }
+        .x-faith > .x-faith__body { grid-column: 2; align-self: center; gap: 20px; }
+        .x-faith > .x-faith__body p { font-size: clamp(19px, 1.45vw, 22px); line-height: 1.75; max-width: 46ch; }
+        .x-faith > .x-faith__body p:last-child { font-family: var(--messiri); font-weight: 600; color: var(--forest); padding-left: 18px; border-left: 3px solid var(--gold, #D4A23C); }
 
         /* Topics and steps */
         .x-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -1340,7 +1347,7 @@
                 I am an Iraqi-American Muslim and lived half my life in America and half my life in Qatar. I can hold difficult feelings, complex ideas, and seemingly contradictory stances. Whoever you are, I welcome you into my space as you are.
               </p>
               <p>
-                What matters to me is honesty, grace, and non-judgment. I am often the one who believes in someone before they believe in themselves. Allah has breathed his spirit into all of us, hasn't he?
+                What matters to me is honesty, grace, and non-judgment. I am often the one who believes in someone before they believe in themselves. Allah has breathed His spirit into all of us, hasn't He?
               </p>
             </div>
           </div>
