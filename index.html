@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=El+Messiri:wght@600;700&family=Libre+Caslon+Text:ital@1&family=Oswald:wght@400;500&family=Reem+Kufi:wght@500&family=Source+Sans+3:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=El+Messiri:wght@600;700&family=Source+Sans+3:wght@400..700&display=swap"
     />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -1166,6 +1166,101 @@
       .x-patch { position: absolute; width: clamp(88px, 24%, 128px); height: auto; bottom: -36px; left: 16px; filter: drop-shadow(0 4px 8px rgb(42 36 32 / 0.35)); }
       @media (min-width: 761px) { .x-worlds__sand .x-scene { justify-self: end; } .x-worlds__sand .x-patch { left: auto; right: 16px; } }
     </style>
+    <style id="brand-v2">
+      /* ===== Intersect Brand Book v2 (Dec 19 2026). Later rules here override the page's earlier styles. ===== */
+      :root, :root[data-theme="dark"], :root[data-theme="light"] {
+        --gold-light: #E9C46A; --bronze: #8C6400; --saddle: #8B5E3C; --clay-deep: #A8643A;
+        --leather-dark: #8B5E3C;          /* was #74492D (off palette): warm text is Saddle */
+        --ink-soft: #2F3E2C;              /* was #54473D (off palette): secondary text is Forest */
+        --pine: #2F3E2C;                  /* was #4A5D3F (off palette) */
+        --clay-light: #E8DCC6;            /* was #E3A77F, light clay used as text on forest: now Sand */
+        --map-sand: #F3ECDF;              /* was #EFE5D3 (off palette): page, step cards and thank-you card on Parchment */
+        --label: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, sans-serif;  /* Oswald is for reel hook bands only */
+        --caslon: "Bitter", Georgia, serif;
+        --weight-regular: 400;
+        --size-body: 16px; --size-prose: 16px;
+        --type-eyebrow: 600 12px/1.3 var(--label);
+        --eyebrow-track: 0.1em;
+        --type-heading: 700 21px/1.3 var(--messiri);
+        --type-title: 700 28px/1.1 var(--messiri);
+        --type-display: 700 38px/1.05 var(--messiri);
+      }
+      @media (min-width: 600px) {
+        :root, :root[data-theme="dark"], :root[data-theme="light"] { --type-title: 700 38px/1.1 var(--messiri); --type-display: 700 50px/1.05 var(--messiri); }
+      }
+      body { background-color: var(--parchment); }
+      .x-i { font-family: "Source Sans 3", sans-serif; font-weight: 700; letter-spacing: 0; }
+
+      /* Header bar: Parchment into Forest (was #EFE5D3 at the left end) */
+      .x-top.x-sticky { background-image: linear-gradient(90deg, rgb(243 236 223 / 0.92) 0%, rgb(232 220 198 / 0.9) 26%, rgb(160 154 128 / 0.9) 46%, rgb(84 98 72 / 0.9) 62%, rgb(47 62 44 / 0.9) 76%, rgb(47 62 44 / 0.9) 100%); }
+      .x-top.x-sticky.is-scrolled { background-image: linear-gradient(90deg, #F3ECDF 0%, #E8DCC6 26%, #A09A80 46%, #546248 62%, #2F3E2C 76%, #2F3E2C 100%); }
+      .x-intro::before { background: linear-gradient(90deg, #F3ECDF 0%, #E8DCC6 26%, #A09A80 46%, #546248 62%, #2F3E2C 76%); }
+
+      /* Logo. Lockup only at 160 px and wider (wordmark cap 10 px+); mark alone below. Clear space r/2 on every side. */
+      .x-top .x-wordmark--logo { gap: 0; padding: 0 13px 0 0; margin-block: -5px; }
+      .x-top .x-logo-h { display: block; flex: none; height: 54px; width: auto; }   /* r = 25.4 px, cap 10.2 px, 190 px wide */
+      .x-top .x-wordmark--logo .x-mark { display: none; }
+      .x-top .x-wordmark--logo { flex: none; }
+      /* Phones, and 900-1279 px where the nav pill needs the room: the mark alone (under 160 px the lockup is not used) */
+      @media (max-width: 599px), (min-width: 900px) and (max-width: 1279px) {
+        .x-top .x-logo-h { display: none; }
+        .x-top .x-wordmark--logo .x-mark { display: block; }
+        .x-top .x-wordmark--logo { margin-block: 0; }
+      }
+      .x-foot__brand { margin: 0; }
+      .x-foot .x-foot__logo { display: block; width: 180px; height: auto; margin: 0; }    /* r = 48 px: the footer padding and column gap keep 24 px+ clear */
+      @media (max-width: 899px) { .x-foot .x-foot__logo { width: 160px; margin: 0 auto 8px; } }
+      .x-intro__wm svg { display: block; width: clamp(168px, 30.5vw, 240px); height: auto; }  /* sized to the mark as in the stacked lockup */
+
+      /* Type: El Messiri 700 display, Bitter 400 voice, Source Sans 3 body and labels (no Oswald, no Libre Caslon) */
+      @media (min-width: 1100px) { .main section:not(.hero) h2 { font-size: 50px; line-height: 1.1; } }
+      .x-dark h2 { color: var(--sand); }
+      .x-for__grid li:nth-child(even) h3 { font-family: var(--messiri); }
+      .x-steps h3, .x-offer .x-steps h3 { letter-spacing: 0; }
+      .x-for__gain { font: 700 21px/1.35 var(--messiri); }
+      @media (min-width: 1100px) { .x-for__gain { font-size: 28px; } }
+      .x-for__intro, .x-clarity__intro > p:not(.x-flips-hint), .x-offer .head__sub, .x-intake__side > p:first-of-type { font: 400 21px/1.5 var(--slab); }
+      @media (max-width: 599px) { .x-for__intro, .x-clarity__intro > p:not(.x-flips-hint), .x-offer .head__sub, .x-intake__side > p:first-of-type { font-size: 18px; } }
+      .x-faith__body p { max-width: 68ch; }
+      .x-flip__quote { font-family: var(--slab); font-style: normal; font-weight: 400; color: var(--ink); }
+      .x-flip--forest .x-flip__quote { color: var(--parchment); }
+      .x-flip--desert .x-flip__front { box-shadow: inset 0 0 0 2px var(--clay), 0 10px 24px rgb(36 25 19 / 0.22); }
+      .x-promise { font: 400 21px/1.5 var(--slab); font-style: normal; }
+      .x-thanks { font: 400 21px/1.5 var(--slab); border-left-color: var(--clay); }
+      .x-faith__quote { font: 400 21px/1.45 var(--slab); }
+      .x-faith__ar { font-size: 21px; line-height: 2; }
+      @media (min-width: 600px) { .x-faith__quote { font-size: 28px; line-height: 1.4; } .x-faith__ar { font-size: 28px; } }
+      .x-faith__quote .x-faith__cite { font: 400 16px/1.45 var(--sans); }
+      .x-offer__fig { font: var(--type-display); }
+      .x-steps__num { font: 600 21px/1 var(--sans); }
+      .x-tl__list { --tl-pine: #2F3E2C; }
+      .x-navlinks a, .x-foot__nav a { font: 600 13px/1.2 var(--label); letter-spacing: 0.1em; }
+
+      /* Colour roles: Saddle for small warm labels, Clay for rings and rules only, gold once per section */
+      .hero__eyebrow, .head__eyebrow { color: var(--saddle); }
+      .x-flips-hint, .x-swipe-hint { color: var(--saddle); }
+      main section h2::after, .x-clarity h2::after { background: var(--clay); }
+      .x-for__grid li:nth-child(even)::before { background: var(--clay); }
+      .x-edge-line path { stroke: rgb(185 119 78 / 0.75); }
+      .x-ridge { color: var(--clay); }
+      .x-topics li:nth-child(even) { border-left-color: var(--forest); }
+      .x-choice input:checked + span { background: var(--forest); border-color: var(--sand); color: var(--parchment); }
+      #intake .x-form input:focus-visible, #intake .x-form textarea:focus-visible { outline-color: var(--sand); border-color: var(--sand); }
+
+      /* Buttons: Forest with Parchment on light grounds; Gold Light with Ink on forest (the section's one gold moment) */
+      .x-btn { font: 600 14px/1.2 var(--label); letter-spacing: 0.1em; }
+      .x-btn, .hero .x-btn, .x-btn:hover, .hero .x-btn:hover { background: var(--forest); color: var(--parchment); }
+      .x-btn--small { font-size: 13px; }
+      .x-btn--soft, .x-btn--soft:hover { background: transparent; color: var(--parchment); }
+      .x-btn--soft:hover { background: rgb(232 220 198 / 0.14); }
+      .x-top .x-btn--small, .x-top .x-btn--small:hover { background: var(--parchment); color: var(--forest); }
+      .x-top .x-btn--small:hover { background: var(--sand); }
+      .x-dark .x-btn.x-prime, .x-dark .x-btn.x-prime:hover { background: var(--gold-light); color: var(--ink); box-shadow: 0 2px 0 rgb(20 26 18 / 0.35); }
+      .x-dark .x-btn.x-prime::before { background: #D4A23C; }
+
+      /* Sand never sits bare on Parchment: a soft shadow under the sand panels */
+      .x-panel:not(.x-dark), .x-worlds { box-shadow: var(--card-shadow); }
+    </style>
     <link rel="canonical" href="https://findyourintersect.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Samer Al-Ani" />
@@ -1192,20 +1287,18 @@
       <div class="x-intro__inner">
         <svg class="x-intro__logo" viewBox="-230 -115 460 230" aria-hidden="true" focusable="false">
           <defs>
-            <clipPath id="intro-clip"><circle cx="-45" cy="0" r="95" /></clipPath>
+            <clipPath id="intro-clip"><circle cx="-42.5" cy="0" r="95" /></clipPath>
             <linearGradient id="intro-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9C46A" /><stop offset=".55" stop-color="#D4A23C" /><stop offset="1" stop-color="#A97A26" /></linearGradient>
-            <filter id="intro-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="16" /></filter>
           </defs>
-          <ellipse class="x-intro__bloom" cx="0" cy="0" rx="46" ry="86" fill="#E9C46A" filter="url(#intro-blur)" />
           <g class="x-intro__l">
-            <circle class="x-intro__fill" cx="-45" cy="0" r="95" fill="#E8DCC6" />
-            <circle cx="-45" cy="0" r="95" fill="none" stroke="#B9774E" stroke-width="6" />
+            <circle class="x-intro__fill" cx="-42.5" cy="0" r="95" fill="#E8DCC6" />
+            <circle cx="-42.5" cy="0" r="95" fill="none" stroke="#B9774E" stroke-width="6" />
           </g>
           <g class="x-intro__r">
-            <circle class="x-intro__fill" cx="45" cy="0" r="95" fill="#2F3E2C" />
-            <circle cx="45" cy="0" r="95" fill="none" stroke="#2F3E2C" stroke-width="6" />
+            <circle class="x-intro__fill" cx="42.5" cy="0" r="95" fill="#2F3E2C" />
+            <circle cx="42.5" cy="0" r="92" fill="none" stroke="#2F3E2C" stroke-width="6" />
           </g>
-          <circle class="x-intro__lens" cx="45" cy="0" r="95" fill="url(#intro-gold)" clip-path="url(#intro-clip)" />
+          <circle class="x-intro__lens" cx="42.5" cy="0" r="95" fill="url(#intro-gold)" clip-path="url(#intro-clip)" />
         </svg>
         <div class="x-intro__stage">
           <div class="x-intro__breath" aria-hidden="true">
@@ -1213,7 +1306,7 @@
             <span class="x-intro__bar"><span></span></span>
           </div>
           <div class="x-intro__end">
-            <p class="x-intro__wm"><span>Intersect</span><span class="x-wm-sub">Coaching</span></p>
+            <p class="x-intro__wm"><svg viewBox="-1 -39.28 357.13 40.28" role="img" aria-label="Intersect" focusable="false"><path d="M10.034 0.0Q8.004 0.0 6.872999999999999 -0.609Q5.742 -1.218 5.2780000000000005 -2.813Q4.814 -4.408 4.814 -7.308000000000001V-38.28H11.426V-7.308000000000001Q11.426 -4.698 12.151 -3.103Q12.876000000000001 -1.508 15.486 -1.508H16.298000000000002V0.0Z M57.478 0.34800000000000003 32.77 -29.406000000000002V0.0H30.102V-31.32Q30.102 -33.698 29.029 -35.235Q27.956 -36.772 24.882 -36.772H24.476V-38.28H28.42Q31.552 -38.28 33.495000000000005 -37.381Q35.438 -36.482 36.772 -34.800000000000004L56.898 -10.788V-38.28H59.566V0.34800000000000003Z M85.08600000000001 0.0V-35.786H80.50400000000002Q77.25600000000001 -35.786 75.42900000000002 -34.22Q73.60200000000002 -32.654 73.60200000000002 -28.942H72.09400000000001V-33.64Q72.09400000000001 -34.800000000000004 72.5 -35.873000000000005Q72.906 -36.946000000000005 73.97900000000001 -37.613Q75.052 -38.28 77.02400000000002 -38.28H104.168V-35.786H91.64000000000001V0.0Z M117.33400000000002 0.0V-30.972Q117.33400000000002 -33.582 116.60900000000001 -35.177Q115.88400000000001 -36.772 113.27400000000002 -36.772H112.40400000000002V-38.28H137.63400000000001Q139.66400000000002 -38.28 140.70800000000003 -37.613Q141.752 -36.946000000000005 142.15800000000002 -35.873000000000005Q142.56400000000002 -34.800000000000004 142.56400000000002 -33.64V-28.942H141.056Q141.056 -32.538000000000004 139.17100000000002 -34.162000000000006Q137.28600000000003 -35.786 133.806 -35.786H123.88800000000002V-21.054000000000002H139.20000000000002V-18.560000000000002H123.88800000000002V-2.494H133.92200000000003Q137.40200000000002 -2.494 139.66400000000002 -3.915Q141.92600000000002 -5.336 143.37600000000003 -8.99L144.76800000000003 -8.526L142.91200000000003 -3.596Q142.39000000000001 -1.9140000000000001 141.346 -0.9570000000000001Q140.30200000000002 0.0 138.156 0.0Z M185.13600000000002 0.5800000000000001Q183.16400000000002 0.5800000000000001 181.395 -0.23199999999999998Q179.626 -1.044 177.91500000000002 -2.8710000000000004Q176.204 -4.698 174.29000000000002 -7.83L168.49 -17.574H165.47400000000002V0.0H158.86200000000002V-30.972Q158.86200000000002 -33.582 158.137 -35.177Q157.412 -36.772 154.80200000000002 -36.772H153.93200000000002V-38.28H169.592Q171.10000000000002 -38.28 173.101 -38.077Q175.102 -37.874 177.132 -37.265Q179.162 -36.656 180.90200000000002 -35.495999999999995Q182.64200000000002 -34.336 183.71500000000003 -32.480000000000004Q184.788 -30.624000000000002 184.788 -27.84Q184.788 -24.650000000000002 183.39600000000002 -22.678Q182.00400000000002 -20.706 179.858 -19.633000000000003Q177.71200000000002 -18.560000000000002 175.39200000000002 -17.98L181.48200000000003 -7.83Q183.686 -4.118 185.513 -2.842Q187.34 -1.566 188.964 -1.334V0.0Q188.5 0.232 187.39800000000002 0.406Q186.29600000000002 0.5800000000000001 185.13600000000002 0.5800000000000001ZM165.47400000000002 -19.778000000000002H169.24400000000003Q170.578 -19.778000000000002 172.02800000000002 -20.213Q173.478 -20.648 174.75400000000002 -21.576Q176.03 -22.504 176.813 -24.07Q177.596 -25.636000000000003 177.596 -27.898Q177.596 -30.16 176.813 -31.726Q176.03 -33.292 174.78300000000002 -34.249Q173.536 -35.206 172.086 -35.641000000000005Q170.63600000000002 -36.076 169.30200000000002 -36.076Q168.66400000000002 -36.076 167.62 -35.96Q166.57600000000002 -35.844 165.47400000000002 -35.612Z M211.294 0.9860000000000001Q208.916 0.9860000000000001 206.596 0.522Q204.276 0.058 202.33300000000003 -0.87Q200.39000000000001 -1.798 199.25900000000001 -3.103Q198.12800000000001 -4.408 198.12800000000001 -6.032V-12.586H199.52Q200.448 -6.612 203.29000000000002 -4.0600000000000005Q206.132 -1.508 211.00400000000002 -1.508Q213.15 -1.508 214.832 -2.146Q216.514 -2.7840000000000003 217.471 -4.089Q218.428 -5.394 218.428 -7.25Q218.428 -9.744 216.833 -11.455Q215.238 -13.166 212.33800000000002 -14.964L205.204 -19.198Q201.318 -21.46 199.723 -23.838Q198.12800000000001 -26.216 198.12800000000001 -29.406000000000002Q198.12800000000001 -33.988 201.49200000000002 -36.656000000000006Q204.856 -39.324000000000005 210.424 -39.324000000000005Q212.744 -39.324000000000005 215.006 -38.86Q217.268 -38.396 219.15300000000002 -37.497Q221.038 -36.598 222.169 -35.322Q223.3 -34.046 223.3 -32.364000000000004V-25.810000000000002H221.90800000000002Q220.92200000000003 -31.784000000000002 218.16700000000003 -34.307Q215.412 -36.830000000000005 210.83 -36.830000000000005Q208.916 -36.830000000000005 207.35000000000002 -36.134Q205.78400000000002 -35.438 204.91400000000002 -34.162000000000006Q204.044 -32.886 204.044 -31.088Q204.044 -28.652 205.697 -27.086Q207.35000000000002 -25.52 210.25 -23.838L217.38400000000001 -19.604000000000003Q221.21200000000002 -17.342000000000002 223.01000000000002 -15.167000000000002Q224.80800000000002 -12.992 224.80800000000002 -9.802000000000001Q224.80800000000002 -4.814 221.241 -1.914Q217.674 0.9860000000000001 211.294 0.9860000000000001Z M239.88800000000003 0.0V-30.972Q239.88800000000003 -33.582 239.163 -35.177Q238.43800000000002 -36.772 235.82800000000003 -36.772H234.95800000000003V-38.28H260.18800000000005Q262.218 -38.28 263.26200000000006 -37.613Q264.30600000000004 -36.946000000000005 264.71200000000005 -35.873000000000005Q265.11800000000005 -34.800000000000004 265.11800000000005 -33.64V-28.942H263.61Q263.61 -32.538000000000004 261.725 -34.162000000000006Q259.84000000000003 -35.786 256.36 -35.786H246.44200000000004V-21.054000000000002H261.754V-18.560000000000002H246.44200000000004V-2.494H256.476Q259.956 -2.494 262.218 -3.915Q264.48 -5.336 265.93 -8.99L267.322 -8.526L265.466 -3.596Q264.944 -1.9140000000000001 263.9 -0.9570000000000001Q262.856 0.0 260.71000000000004 0.0Z M296.612 1.1600000000000001Q290.754 1.1600000000000001 286.54900000000004 -1.4500000000000002Q282.34400000000005 -4.0600000000000005 280.14000000000004 -8.555Q277.93600000000004 -13.05 277.93600000000004 -18.560000000000002Q277.93600000000004 -22.968 279.32800000000003 -26.767000000000003Q280.72 -30.566000000000003 283.30100000000004 -33.408Q285.88200000000006 -36.25 289.2750000000001 -37.845Q292.66800000000006 -39.440000000000005 296.612 -39.440000000000005Q301.77400000000006 -39.440000000000005 305.16700000000003 -38.048Q308.56000000000006 -36.656 310.184 -34.742000000000004Q311.28600000000006 -33.35 311.46000000000004 -30.972Q311.634 -28.594 311.634 -25.984H310.12600000000003Q309.02400000000006 -31.436 306.095 -34.191Q303.16600000000005 -36.946000000000005 298.35200000000003 -36.946000000000005Q294.69800000000004 -36.946000000000005 291.682 -35.264Q288.66600000000005 -33.582 286.86800000000005 -29.580000000000002Q285.07000000000005 -25.578000000000003 285.07000000000005 -18.560000000000002Q285.07000000000005 -15.254000000000001 285.82400000000007 -12.18Q286.57800000000003 -9.106 288.173 -6.641Q289.76800000000003 -4.176 292.26200000000006 -2.755Q294.75600000000003 -1.334 298.35200000000003 -1.334Q302.47 -1.334 305.77600000000007 -3.4510000000000005Q309.08200000000005 -5.5680000000000005 311.28600000000006 -9.57L312.9680000000001 -8.294Q310.2420000000001 -3.19 306.26900000000006 -1.015Q302.29600000000005 1.1600000000000001 296.612 1.1600000000000001Z M335.646 0.0V-35.786H331.064Q327.81600000000003 -35.786 325.98900000000003 -34.22Q324.16200000000003 -32.654 324.16200000000003 -28.942H322.654V-33.64Q322.654 -34.800000000000004 323.06 -35.873000000000005Q323.466 -36.946000000000005 324.539 -37.613Q325.612 -38.28 327.584 -38.28H354.728V-35.786H342.2V0.0Z" fill="#2A2420"/></svg></p>
             <button class="x-btn x-prime" type="button" id="intro-continue">Continue</button>
           </div>
         </div>
@@ -1263,7 +1356,7 @@
     </script>
     <div class="page" id="top">
       <header class="x-top x-pines x-sticky" id="site-nav">
-        <a class="x-wordmark x-wordmark--logo" href="#top" aria-label="Intersect Coaching, back to top"><img class="x-mark" src="intersect-mark.svg" alt="" aria-hidden="true" /><span class="x-wm-stack"><span data-brand>Intersect</span><span class="x-wm-sub">Coaching</span></span></a>
+        <a class="x-wordmark x-wordmark--logo" href="#top" aria-label="Intersect Coaching, back to top"><img class="x-logo-h" src="intersect-lockup-h.svg?v=2" alt="" aria-hidden="true" /><img class="x-mark" src="intersect-mark.svg?v=2" alt="" aria-hidden="true" /></a>
         <button class="x-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
           <svg class="x-i-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           <svg class="x-i-close" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
@@ -1294,7 +1387,7 @@
           </div>
           <div class="hero__copy">
             <h1 class="x-zig" aria-label="It's tiring to pick a side. You don't have to.">
-              <span class="x-zig__words" aria-hidden="true"><span>It's</span><span>tiring</span><span>to</span><span>pick</span><span>a</span><span>side.</span></span>
+              <span class="x-zig__words" aria-hidden="true"><span><span class="x-i">I</span>t's</span><span>tiring</span><span>to</span><span>pick</span><span>a</span><span>side.</span></span>
             </h1>
             <div class="x-hero-foot">
               <p class="x-zig__tail" aria-hidden="true"><span class="x-tail__sand">You don't</span> <span class="x-tail__forest">have to.</span></p>
@@ -1317,7 +1410,7 @@
             <li><h3>Gentle guidance with real direction</h3><p>I believe you have all the answers to move forward. Let my curiosity and investigation help you become aware of them.</p></li>
             <li><h3>Faith from love, not fear</h3><p>Islam is a way to get closer to Allah. We go to the things we love, not the things we fear.</p></li>
           </ul>
-          <p class="x-for__gain">Come with me to find your Intersect.</p>
+          <p class="x-for__gain">Come with me to find your <span class="x-i">I</span>ntersect.</p>
           <div class="x-actions">
             <a class="x-btn x-prime" href="#intake">Book a free intro call</a>
           </div>
@@ -1414,7 +1507,7 @@
         </section>
 
         <section class="x-faith x-desert x-band" id="faith" aria-labelledby="faith-h">
-          <h2 id="faith-h">How I see faith</h2>
+          <h2 id="faith-h"><span>How <span class="x-i">I</span> see faith</span></h2>
           <blockquote class="x-faith__quote">
             <p class="x-faith__ar" dir="rtl" lang="ar">سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ ۗ أَوَلَمْ يَكْفِ بِرَبِّكَ أَنَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ</p>
             <p>"We will show them Our signs in the universe and within themselves until it becomes clear to them that this ˹Quran˺ is the truth. Is it not enough that your Lord is a Witness over all things?"</p>
@@ -1475,7 +1568,7 @@
         <section class="section x-desert x-band x-offer" id="offer" aria-labelledby="offer-h">
           <div class="head">
             <p class="head__eyebrow">The offer</p>
-            <h2 id="offer-h">Find Your Intersect: Starter</h2>
+            <h2 id="offer-h"><span>Find Your <span class="x-i">I</span>ntersect: Starter</span></h2>
             <p class="head__sub">In four weeks, get clear on one place you feel pulled between two sides, and leave with a way forward you actually believe in.</p>
           </div>
           <p class="x-offer__eg">Examples: family duty vs. my own path · career ambition vs. faith · my parents' expectations vs. my marriage · a gray-area halal/haram decision</p>
@@ -1492,7 +1585,7 @@
             </li>
             <li>
               <span class="x-steps__num" aria-hidden="true">3</span>
-              <h3>Find your Intersect</h3>
+              <h3>Find your <span class="x-i">I</span>ntersect</h3>
               <p>The point where both sides can live, tested against real situations.</p>
             </li>
             <li>
@@ -1593,7 +1686,7 @@
       </main>
 
       <footer class="x-foot x-forest-edge x-pines">
-        <p class="x-wordmark x-wordmark--lg x-wordmark--logo"><svg class="x-mark x-mark--rev" viewBox="-146 -101 292 202" width="58" height="40" aria-hidden="true" focusable="false"><defs><clipPath id="foot-mark-clip"><circle cx="-45" cy="0" r="95"/></clipPath><linearGradient id="foot-mark-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D07E"/><stop offset=".55" stop-color="#DDAE4C"/><stop offset="1" stop-color="#B98A32"/></linearGradient></defs><circle cx="45" cy="0" r="95" fill="url(#foot-mark-gold)" clip-path="url(#foot-mark-clip)"/><circle cx="-45" cy="0" r="92" fill="none" stroke="#F3ECDF" stroke-width="6"/><circle cx="45" cy="0" r="92" fill="none" stroke="#F3ECDF" stroke-width="6"/></svg><span class="x-wm-stack"><span data-brand>Intersect</span><span class="x-wm-sub">Coaching</span></span></p>
+        <p class="x-wordmark x-wordmark--lg x-wordmark--logo x-foot__brand"><img class="x-foot__logo" src="intersect-lockup-reverse.svg?v=2" alt="Intersect Coaching" /></p>
         <nav class="x-foot__nav" aria-label="Footer">
           <ul>
             <li><a href="#for">Who it's for</a></li>
@@ -1620,7 +1713,7 @@
           <mask id="x-braid-mask-b" maskUnits="userSpaceOnUse" x="-20" y="-20" width="80" height="2000"><rect class="x-braid__mfill" x="-20" y="-20" width="80" height="2000" fill="#fff"/></mask>
         </defs>
         <g class="x-braid__lines">
-          <path class="x-braid__b" stroke="#8B5E3C" mask="url(#x-braid-mask-b)"/>
+          <path class="x-braid__b" stroke="#B9774E" mask="url(#x-braid-mask-b)"/>
           <path class="x-braid__a" stroke="#2F3E2C" mask="url(#x-braid-mask-a)"/>
           <g clip-path="url(#x-braid-dark)">
             <path class="x-braid__b" stroke="#B9774E" mask="url(#x-braid-mask-b)"/>
