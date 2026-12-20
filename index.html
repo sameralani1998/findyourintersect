@@ -1290,13 +1290,6 @@
                 mask-image: linear-gradient(90deg, #000 calc(var(--ink, 116%) - 16%), transparent var(--ink, 116%)); }
       main section h2.x-ink-h--2::after { background-image: url("ink-rule-2.webp"); margin-top: 12px; }
       main section h2.x-ink-h--3::after { background-image: url("ink-rule-3.webp"); }
-      /* Intake: forest sumi accent behind the heading only, centred on its first line (0.5lh), above the clay rule */
-      #intake h2.x-ink-acc { position: relative; isolation: isolate; }
-      #intake h2.x-ink-acc::before { content: ""; position: absolute; z-index: -1; left: -30px; top: calc(50% - 13px); top: calc(0.5lh + 4px); width: min(calc(100% + 40px), 620px); aspect-ratio: 1280 / 240;
-        translate: 0 -50%; pointer-events: none; background: url("ink-accent.webp") left center / 100% 100% no-repeat;
-        -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--ink, 120%) - 20%), transparent var(--ink, 120%));
-                mask-image: linear-gradient(90deg, #000 calc(var(--ink, 120%) - 20%), transparent var(--ink, 120%)); }
-      @media (max-width: 599px) { #intake h2.x-ink-acc::before { left: -18px; width: calc(100% + 24px); } }
       .x-foot__anim { overflow: visible; }
       .x-foot__anim .ftl-ring { transform-box: view-box; }
     </style>
@@ -1631,7 +1624,7 @@
         <section class="x-panel x-dark x-forest-edge x-edge-dune x-pines" id="intake" aria-labelledby="intake-h">
           <div class="x-intake__side">
           <div class="head">
-            <h2 id="intake-h" class="x-ink-acc">Tell me a little first</h2>
+            <h2 id="intake-h">Tell me a little first</h2>
           </div>
           <p style="max-width: 60ch; margin-bottom: 8px">
             A few honest answers help us make the most of our first call. Nothing here is shared with anyone.
@@ -2619,14 +2612,6 @@
           gsap.to(h, { "--ink": "116%", duration: 0.75, ease: "power2.out", delay: 0.45,
             scrollTrigger: { trigger: h, start: "top 82%", once: true } });
         });
-
-        // 3. Intake accent: ink lands first, the heading rises over it
-        var acc = document.querySelector("#intake h2.x-ink-acc");
-        if (acc) {
-          gsap.set(acc, { "--ink": "0%" });
-          gsap.to(acc, { "--ink": "120%", duration: 0.9, ease: "power2.out", delay: 0.1,
-            scrollTrigger: { trigger: acc, start: "top 85%", once: true } });
-        }
 
         // 2. Footer logo: rings glide in on shallow arcs, click with one 3% overshoot; gold fills 4 frames later, one shimmer
         var logo = document.querySelector(".x-foot__anim");
