@@ -1281,6 +1281,25 @@
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://findyourintersect.com/#website", "url": "https://findyourintersect.com/", "name": "Intersect Coaching", "inLanguage": "en", "publisher": {"@id": "https://findyourintersect.com/#business"}}, {"@type": "Person", "@id": "https://findyourintersect.com/#samer", "name": "Samer Al-Ani", "jobTitle": "Coach", "url": "https://findyourintersect.com/", "image": "https://findyourintersect.com/headshot-five-cultures-v6.webp", "description": "Iraqi-American Muslim coach who lived half his life in America and half in Qatar. Coaches Muslim American men finding clarity between faith, family and life in America.", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University in Qatar"}, "knowsLanguage": ["English", "Arabic"], "knowsAbout": ["Muslim identity", "Living between two cultures", "Faith and doubt", "Marriage and relationships", "Work stress", "Immigrant and first-generation family dynamics", "Masculinity and emotions"]}, {"@type": "ProfessionalService", "@id": "https://findyourintersect.com/#business", "name": "Intersect Coaching", "alternateName": "Find Your Intersect", "url": "https://findyourintersect.com/", "logo": "https://findyourintersect.com/icon-512.png", "sameAs": ["https://www.instagram.com/intersectcoaching/"], "image": "https://findyourintersect.com/hero-two-worlds.jpg?v=3", "slogan": "I bring clarity to complex questions.", "description": "Online one-on-one coaching for Muslim men wanting clarity on how to live an aligned life in America: navigating careers, relationships, faith and interests between halal and haram, East and West, individualist and collectivist, this life and the afterlife. A non-judgmental space from an open, love-not-fear view of Islam. Coaching, not therapy.", "founder": {"@id": "https://findyourintersect.com/#samer"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "PeopleAudience", "audienceType": "Muslim American men", "suggestedGender": "male"}, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://findyourintersect.com/#intake", "name": "Online video calls (Google Meet)"}, "knowsAbout": ["Islamic coaching", "Muslim life coaching", "Coaching for Muslim men", "Faith, doubt and spiritual questions", "Marriage and relationships", "Stress and pressure at work or home", "Feeling stuck or lost", "Anger, grief or heaviness", "Bicultural and third-culture identity"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Coaching", "itemListElement": [{"@type": "Offer", "name": "Free intro call", "description": "30 minutes on Google Meet to see if we're a good fit.", "price": "0", "priceCurrency": "USD", "url": "https://findyourintersect.com/#intake"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "One-on-one online coaching", "serviceType": "Life coaching for Muslim men", "description": "Regular one-on-one online calls at a pace that works for you."}}, {"@type": "Offer", "name": "Find Your Intersect: Starter", "description": "In four weeks, get clear on one place you feel pulled between two sides, and leave with a way forward you actually believe in. Four weekly one-on-one video calls (about 60 minutes), a short reflection prompt between sessions, and a one-page written summary of your Intersect.", "price": "1000", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://findyourintersect.com/#offer", "itemOffered": {"@type": "Service", "name": "Find Your Intersect: Starter", "serviceType": "Four-week coaching program for Muslim men"}}]}}]}</script>
       <script data-goatcounter="https://findyourintersect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+    <style id="gsap-ink">
+      /* Ink heading rules (Clay = rules only). Same footprint as the 56x2 rule it replaces: 8 + 18 - 8 = 18 px (clarity 22). */
+      main section h2.x-ink-h::after { width: 160px; height: 18px; margin: 8px 0 -8px -3px; background: url("ink-rule-1.webp") left center / 100% 100% no-repeat;
+        transform: none; transition: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--ink, 116%) - 16%), transparent var(--ink, 116%));
+                mask-image: linear-gradient(90deg, #000 calc(var(--ink, 116%) - 16%), transparent var(--ink, 116%)); }
+      main section h2.x-ink-h--2::after { background-image: url("ink-rule-2.webp"); margin-top: 12px; }
+      main section h2.x-ink-h--3::after { background-image: url("ink-rule-3.webp"); }
+      /* Intake: forest sumi accent behind the heading only, centred on its first line (0.5lh), above the clay rule */
+      #intake h2.x-ink-acc { position: relative; isolation: isolate; }
+      #intake h2.x-ink-acc::before { content: ""; position: absolute; z-index: -1; left: -30px; top: calc(50% - 13px); top: calc(0.5lh + 4px); width: min(calc(100% + 40px), 620px); aspect-ratio: 1280 / 240;
+        translate: 0 -50%; pointer-events: none; background: url("ink-accent.webp") left center / 100% 100% no-repeat;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--ink, 120%) - 20%), transparent var(--ink, 120%));
+                mask-image: linear-gradient(90deg, #000 calc(var(--ink, 120%) - 20%), transparent var(--ink, 120%)); }
+      @media (max-width: 599px) { #intake h2.x-ink-acc::before { left: -18px; width: calc(100% + 24px); } }
+      .x-foot__anim { overflow: visible; }
+      .x-foot__anim .ftl-ring { transform-box: view-box; }
+    </style>
 </head>
   <body>
     <div class="x-intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Intersect Coaching">
@@ -1401,7 +1420,7 @@
         <section class="x-for" id="for" aria-labelledby="for-h">
           <div class="head">
             <p class="head__eyebrow">Who this is for</p>
-            <h2 id="for-h">For Muslim men wanting clarity on how to live an aligned life in America.</h2>
+            <h2 id="for-h" class="x-ink-h x-ink-h--1">For Muslim men wanting clarity on how to live an aligned life in America.</h2>
           </div>
           <p class="x-for__intro">We Muslim American men often find ourselves stuck between worlds. While navigating our careers, relationships, faith, and interests, we often get stuck between halal and haram, East and West, individualist and collectivist, this life and the afterlife. This is a space to carve out your own world, your own Intersect.</p>
           <ul class="x-for__grid" aria-label="What you get">
@@ -1418,7 +1437,7 @@
 
         <section class="x-clarity x-desert" aria-labelledby="clarity-h">
           <div class="x-clarity__intro">
-          <h2 id="clarity-h">Clarity comes from the right questions.</h2>
+          <h2 id="clarity-h" class="x-ink-h x-ink-h--2">Clarity comes from the right questions.</h2>
           <p>
             Most of us don't need to be told what to do. We need room to think out loud, and someone
             who listens closely enough to ask the question that helps it all make sense. That's what
@@ -1536,7 +1555,7 @@
         </svg>
 
         <section class="section x-dark x-forest-edge x-edge-dune" id="how">
-          <div class="head"><h2>How to work with me</h2></div>
+          <div class="head"><h2 class="x-ink-h x-ink-h--3">How to work with me</h2></div>
           <ol class="x-steps">
             <li>
               <span class="x-steps__num" aria-hidden="true">1</span>
@@ -1612,7 +1631,7 @@
         <section class="x-panel x-dark x-forest-edge x-edge-dune x-pines" id="intake" aria-labelledby="intake-h">
           <div class="x-intake__side">
           <div class="head">
-            <h2 id="intake-h">Tell me a little first</h2>
+            <h2 id="intake-h" class="x-ink-acc">Tell me a little first</h2>
           </div>
           <p style="max-width: 60ch; margin-bottom: 8px">
             A few honest answers help us make the most of our first call. Nothing here is shared with anyone.
@@ -1686,7 +1705,7 @@
       </main>
 
       <footer class="x-foot x-forest-edge x-pines">
-        <p class="x-wordmark x-wordmark--lg x-wordmark--logo x-foot__brand"><img class="x-foot__logo" src="intersect-lockup-reverse.svg?v=2" alt="Intersect Coaching" /></p>
+        <p class="x-wordmark x-wordmark--lg x-wordmark--logo x-foot__brand"><svg class="x-foot__logo x-foot__anim" viewBox="-178.57 -99 357.13 285" width="180" height="143.65" role="img" aria-label="Intersect Coaching" focusable="false"><defs><clipPath id="ftl-l"><circle cx="-42.5" cy="0" r="95"/></clipPath><clipPath id="ftl-r"><circle cx="42.5" cy="0" r="95"/></clipPath><linearGradient id="ftl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D07E"/><stop offset=".55" stop-color="#DDAE4C"/><stop offset="1" stop-color="#B98A32"/></linearGradient><linearGradient id="ftl-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></linearGradient></defs><g class="ftl-lens"><circle cx="42.5" cy="0" r="95" fill="url(#ftl-g)" clip-path="url(#ftl-l)"/></g><g clip-path="url(#ftl-l)"><g clip-path="url(#ftl-r)"><rect class="ftl-shine" x="-150" y="-110" width="56" height="220" fill="url(#ftl-s)" transform="rotate(18)" opacity="0"/></g></g><circle class="ftl-ring ftl-ring--l" cx="-42.5" cy="0" r="92" fill="none" stroke="#F3ECDF" stroke-width="6"/><circle class="ftl-ring ftl-ring--r" cx="42.5" cy="0" r="92" fill="none" stroke="#F3ECDF" stroke-width="6"/><path class="ftl-wm" transform="translate(-177.57,185)" d="M10.034 0.0Q8.004 0.0 6.872999999999999 -0.609Q5.742 -1.218 5.2780000000000005 -2.813Q4.814 -4.408 4.814 -7.308000000000001V-38.28H11.426V-7.308000000000001Q11.426 -4.698 12.151 -3.103Q12.876000000000001 -1.508 15.486 -1.508H16.298000000000002V0.0Z M57.478 0.34800000000000003 32.77 -29.406000000000002V0.0H30.102V-31.32Q30.102 -33.698 29.029 -35.235Q27.956 -36.772 24.882 -36.772H24.476V-38.28H28.42Q31.552 -38.28 33.495000000000005 -37.381Q35.438 -36.482 36.772 -34.800000000000004L56.898 -10.788V-38.28H59.566V0.34800000000000003Z M85.08600000000001 0.0V-35.786H80.50400000000002Q77.25600000000001 -35.786 75.42900000000002 -34.22Q73.60200000000002 -32.654 73.60200000000002 -28.942H72.09400000000001V-33.64Q72.09400000000001 -34.800000000000004 72.5 -35.873000000000005Q72.906 -36.946000000000005 73.97900000000001 -37.613Q75.052 -38.28 77.02400000000002 -38.28H104.168V-35.786H91.64000000000001V0.0Z M117.33400000000002 0.0V-30.972Q117.33400000000002 -33.582 116.60900000000001 -35.177Q115.88400000000001 -36.772 113.27400000000002 -36.772H112.40400000000002V-38.28H137.63400000000001Q139.66400000000002 -38.28 140.70800000000003 -37.613Q141.752 -36.946000000000005 142.15800000000002 -35.873000000000005Q142.56400000000002 -34.800000000000004 142.56400000000002 -33.64V-28.942H141.056Q141.056 -32.538000000000004 139.17100000000002 -34.162000000000006Q137.28600000000003 -35.786 133.806 -35.786H123.88800000000002V-21.054000000000002H139.20000000000002V-18.560000000000002H123.88800000000002V-2.494H133.92200000000003Q137.40200000000002 -2.494 139.66400000000002 -3.915Q141.92600000000002 -5.336 143.37600000000003 -8.99L144.76800000000003 -8.526L142.91200000000003 -3.596Q142.39000000000001 -1.9140000000000001 141.346 -0.9570000000000001Q140.30200000000002 0.0 138.156 0.0Z M185.13600000000002 0.5800000000000001Q183.16400000000002 0.5800000000000001 181.395 -0.23199999999999998Q179.626 -1.044 177.91500000000002 -2.8710000000000004Q176.204 -4.698 174.29000000000002 -7.83L168.49 -17.574H165.47400000000002V0.0H158.86200000000002V-30.972Q158.86200000000002 -33.582 158.137 -35.177Q157.412 -36.772 154.80200000000002 -36.772H153.93200000000002V-38.28H169.592Q171.10000000000002 -38.28 173.101 -38.077Q175.102 -37.874 177.132 -37.265Q179.162 -36.656 180.90200000000002 -35.495999999999995Q182.64200000000002 -34.336 183.71500000000003 -32.480000000000004Q184.788 -30.624000000000002 184.788 -27.84Q184.788 -24.650000000000002 183.39600000000002 -22.678Q182.00400000000002 -20.706 179.858 -19.633000000000003Q177.71200000000002 -18.560000000000002 175.39200000000002 -17.98L181.48200000000003 -7.83Q183.686 -4.118 185.513 -2.842Q187.34 -1.566 188.964 -1.334V0.0Q188.5 0.232 187.39800000000002 0.406Q186.29600000000002 0.5800000000000001 185.13600000000002 0.5800000000000001ZM165.47400000000002 -19.778000000000002H169.24400000000003Q170.578 -19.778000000000002 172.02800000000002 -20.213Q173.478 -20.648 174.75400000000002 -21.576Q176.03 -22.504 176.813 -24.07Q177.596 -25.636000000000003 177.596 -27.898Q177.596 -30.16 176.813 -31.726Q176.03 -33.292 174.78300000000002 -34.249Q173.536 -35.206 172.086 -35.641000000000005Q170.63600000000002 -36.076 169.30200000000002 -36.076Q168.66400000000002 -36.076 167.62 -35.96Q166.57600000000002 -35.844 165.47400000000002 -35.612Z M211.294 0.9860000000000001Q208.916 0.9860000000000001 206.596 0.522Q204.276 0.058 202.33300000000003 -0.87Q200.39000000000001 -1.798 199.25900000000001 -3.103Q198.12800000000001 -4.408 198.12800000000001 -6.032V-12.586H199.52Q200.448 -6.612 203.29000000000002 -4.0600000000000005Q206.132 -1.508 211.00400000000002 -1.508Q213.15 -1.508 214.832 -2.146Q216.514 -2.7840000000000003 217.471 -4.089Q218.428 -5.394 218.428 -7.25Q218.428 -9.744 216.833 -11.455Q215.238 -13.166 212.33800000000002 -14.964L205.204 -19.198Q201.318 -21.46 199.723 -23.838Q198.12800000000001 -26.216 198.12800000000001 -29.406000000000002Q198.12800000000001 -33.988 201.49200000000002 -36.656000000000006Q204.856 -39.324000000000005 210.424 -39.324000000000005Q212.744 -39.324000000000005 215.006 -38.86Q217.268 -38.396 219.15300000000002 -37.497Q221.038 -36.598 222.169 -35.322Q223.3 -34.046 223.3 -32.364000000000004V-25.810000000000002H221.90800000000002Q220.92200000000003 -31.784000000000002 218.16700000000003 -34.307Q215.412 -36.830000000000005 210.83 -36.830000000000005Q208.916 -36.830000000000005 207.35000000000002 -36.134Q205.78400000000002 -35.438 204.91400000000002 -34.162000000000006Q204.044 -32.886 204.044 -31.088Q204.044 -28.652 205.697 -27.086Q207.35000000000002 -25.52 210.25 -23.838L217.38400000000001 -19.604000000000003Q221.21200000000002 -17.342000000000002 223.01000000000002 -15.167000000000002Q224.80800000000002 -12.992 224.80800000000002 -9.802000000000001Q224.80800000000002 -4.814 221.241 -1.914Q217.674 0.9860000000000001 211.294 0.9860000000000001Z M239.88800000000003 0.0V-30.972Q239.88800000000003 -33.582 239.163 -35.177Q238.43800000000002 -36.772 235.82800000000003 -36.772H234.95800000000003V-38.28H260.18800000000005Q262.218 -38.28 263.26200000000006 -37.613Q264.30600000000004 -36.946000000000005 264.71200000000005 -35.873000000000005Q265.11800000000005 -34.800000000000004 265.11800000000005 -33.64V-28.942H263.61Q263.61 -32.538000000000004 261.725 -34.162000000000006Q259.84000000000003 -35.786 256.36 -35.786H246.44200000000004V-21.054000000000002H261.754V-18.560000000000002H246.44200000000004V-2.494H256.476Q259.956 -2.494 262.218 -3.915Q264.48 -5.336 265.93 -8.99L267.322 -8.526L265.466 -3.596Q264.944 -1.9140000000000001 263.9 -0.9570000000000001Q262.856 0.0 260.71000000000004 0.0Z M296.612 1.1600000000000001Q290.754 1.1600000000000001 286.54900000000004 -1.4500000000000002Q282.34400000000005 -4.0600000000000005 280.14000000000004 -8.555Q277.93600000000004 -13.05 277.93600000000004 -18.560000000000002Q277.93600000000004 -22.968 279.32800000000003 -26.767000000000003Q280.72 -30.566000000000003 283.30100000000004 -33.408Q285.88200000000006 -36.25 289.2750000000001 -37.845Q292.66800000000006 -39.440000000000005 296.612 -39.440000000000005Q301.77400000000006 -39.440000000000005 305.16700000000003 -38.048Q308.56000000000006 -36.656 310.184 -34.742000000000004Q311.28600000000006 -33.35 311.46000000000004 -30.972Q311.634 -28.594 311.634 -25.984H310.12600000000003Q309.02400000000006 -31.436 306.095 -34.191Q303.16600000000005 -36.946000000000005 298.35200000000003 -36.946000000000005Q294.69800000000004 -36.946000000000005 291.682 -35.264Q288.66600000000005 -33.582 286.86800000000005 -29.580000000000002Q285.07000000000005 -25.578000000000003 285.07000000000005 -18.560000000000002Q285.07000000000005 -15.254000000000001 285.82400000000007 -12.18Q286.57800000000003 -9.106 288.173 -6.641Q289.76800000000003 -4.176 292.26200000000006 -2.755Q294.75600000000003 -1.334 298.35200000000003 -1.334Q302.47 -1.334 305.77600000000007 -3.4510000000000005Q309.08200000000005 -5.5680000000000005 311.28600000000006 -9.57L312.9680000000001 -8.294Q310.2420000000001 -3.19 306.26900000000006 -1.015Q302.29600000000005 1.1600000000000001 296.612 1.1600000000000001Z M335.646 0.0V-35.786H331.064Q327.81600000000003 -35.786 325.98900000000003 -34.22Q324.16200000000003 -32.654 324.16200000000003 -28.942H322.654V-33.64Q322.654 -34.800000000000004 323.06 -35.873000000000005Q323.466 -36.946000000000005 324.539 -37.613Q325.612 -38.28 327.584 -38.28H354.728V-35.786H342.2V0.0Z" fill="#F3ECDF"/></svg></p>
         <nav class="x-foot__nav" aria-label="Footer">
           <ul>
             <li><a href="#for">Who it's for</a></li>
@@ -2582,6 +2601,55 @@
         function sync() { off(); if (mq.matches) on(); }
         if (mq.addEventListener) mq.addEventListener("change", sync); else if (mq.addListener) mq.addListener(sync);
         sync();
+      })();
+    </script>
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script>
+      // Ink strokes + footer logo moment (GSAP + ScrollTrigger). Each plays once. Reduced motion / no GSAP = final state.
+      (function () {
+        if (!window.gsap || !window.ScrollTrigger) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        gsap.registerPlugin(ScrollTrigger);
+        var F = 1 / 30;   // one frame at the brand book's 30 fps
+
+        // 1. Heading rules: brush paints left to right, fast start, easing out
+        document.querySelectorAll("main section h2.x-ink-h").forEach(function (h) {
+          gsap.set(h, { "--ink": "0%" });
+          gsap.to(h, { "--ink": "116%", duration: 0.75, ease: "power2.out", delay: 0.45,
+            scrollTrigger: { trigger: h, start: "top 82%", once: true } });
+        });
+
+        // 3. Intake accent: ink lands first, the heading rises over it
+        var acc = document.querySelector("#intake h2.x-ink-acc");
+        if (acc) {
+          gsap.set(acc, { "--ink": "0%" });
+          gsap.to(acc, { "--ink": "120%", duration: 0.9, ease: "power2.out", delay: 0.1,
+            scrollTrigger: { trigger: acc, start: "top 85%", once: true } });
+        }
+
+        // 2. Footer logo: rings glide in on shallow arcs, click with one 3% overshoot; gold fills 4 frames later, one shimmer
+        var logo = document.querySelector(".x-foot__anim");
+        if (logo) {
+          var L = logo.querySelector(".ftl-ring--l"), R = logo.querySelector(".ftl-ring--r");
+          var lens = logo.querySelector(".ftl-lens"), shine = logo.querySelector(".ftl-shine"), wm = logo.querySelector(".ftl-wm");
+          gsap.set(L, { x: -78, y: -16, opacity: 0 });
+          gsap.set(R, { x: 78, y: 16, opacity: 0 });
+          gsap.set([lens, wm], { opacity: 0 });
+          var land = 12 * F, gold = land + 4 * F;   // the click lands at frame 12; gold follows 4 frames later
+          var tl = gsap.timeline({ paused: true });
+          tl.to([L, R], { opacity: 1, duration: 6 * F, ease: "power1.out" }, 0)
+            .to(L, { x: 2.3, duration: land, ease: "power1.out" }, 0)               // one overshoot: 3% of the 78-unit glide
+            .to(R, { x: -2.3, duration: land, ease: "power1.out" }, 0)
+            .to([L, R], { y: 0, duration: land, ease: "sine.out" }, 0)               // y on its own curve: a shallow arc
+            .to([L, R], { x: 0, duration: 5 * F, ease: "sine.inOut" }, land)         // settle into the lock
+            .fromTo(lens, { opacity: 0, scale: 0.35, svgOrigin: "0 0" }, { opacity: 1, duration: 2 * F, ease: "none" }, gold)
+            .to(lens, { scale: 1, duration: 9 * F, ease: "power3.out" }, gold)   // gold spreads from the centre, like leaf on wet ink
+            .to(wm, { opacity: 1, duration: 12 * F, ease: "power2.out" }, gold)
+            .fromTo(shine, { opacity: 1, x: -10 }, { x: 250, duration: 0.7, ease: "none" }, gold + 6 * F)   // one soft shimmer
+            .set(shine, { opacity: 0 });
+          ScrollTrigger.create({ trigger: logo, start: "bottom 92%", once: true, onEnter: function () { tl.play(); } });
+        }
       })();
     </script>
   </body>
