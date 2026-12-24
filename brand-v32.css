@@ -1,0 +1,99 @@
+/* Intersect Brand Book v3.2 layer (Dec 24 2026). Loaded last; overrides older tokens and one-off values.
+   Tokens s.3, type s.4, layout s.5, motion s.6. */
+:root {
+  --forest: #2F3E2C; --sand: #E8DCC6; --parchment: #F3ECDF; --ink: #2A2420;
+  --bronze: #8C6400; --saddle: #8B5E3C; --clay: #B9774E; --clay-deep: #A8643A;
+  --wood: #5C4033; --sage: #6E8460; --gold-light: #E9C46A;
+  --gold-gradient: linear-gradient(135deg, #E9C46A, #D4A23C 55%, #A97A26);
+  --night: #16130F; --ember: #D9822B; --oxblood: #6B2420; --teal: #235A5A;
+  --shadow-soft: 0 2px 12px rgba(42, 36, 32, 0.06);
+  --card-shadow: var(--shadow-soft); --hark-shadow: var(--shadow-soft);
+  --ease-arrive: cubic-bezier(0.16, 1, 0.30, 1); --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.30, 0, 0.80, 0.15); --ease-click: cubic-bezier(0.34, 1.30, 0.64, 1);
+  --ease-out: var(--ease-arrive);
+  --hairline: 1px solid #B9774E;
+  /* web scale 16 x 1.333 */
+  --fs-meta: 12px; --fs-body: 16px; --fs-lead: 21px; --fs-h3: 28px; --fs-h2: 38px; --fs-h1: 50px; --fs-display: 67px;
+  --map-sand: #F3ECDF;
+}
+body { background-color: var(--parchment); }
+
+/* Surfaces: Sand-toned panels never meet Parchment bare. One Clay hairline + the single soft shadow. */
+.x-panel:not(.x-dark), .x-faith, .x-note, .x-topics li, .x-for__grid li:nth-child(odd),
+.x-offer__cta, .x-offer .x-steps li, .x-worlds, .x-booking, .x-thanks {
+  border: var(--hairline); box-shadow: var(--shadow-soft);
+}
+.x-topics li { border-left-width: 4px; }
+.x-for__grid li:nth-child(odd) { border-top: var(--hairline); }
+.x-depth { background-color: var(--parchment); }
+
+/* One shadow token only; none on buttons, text or the logo. */
+.x-steps li, .x-scene > img:first-child, .x-for__grid li:hover, .x-for__grid li:focus-within { box-shadow: var(--shadow-soft); }
+.x-for__grid li:hover::before, .x-for__grid li:focus-within::before { box-shadow: none; filter: none; }
+.x-flip:hover, .x-flip:focus-visible { filter: none; }
+.x-flip__face { box-shadow: var(--shadow-soft); }
+.x-flip .x-flip__front, .x-flip--desert .x-flip__front { box-shadow: inset 0 0 0 2px var(--clay), var(--shadow-soft); }
+.hero .x-btn, .x-btn, .x-dark .x-btn.x-prime, .x-dark .x-btn.x-prime:hover { box-shadow: none; }
+.x-top.x-sticky.is-scrolled { box-shadow: var(--shadow-soft); }
+.x-patch { filter: none; }
+.x-form input[type="text"], .x-form input[type="email"], .x-form textarea { box-shadow: none; }
+.x-sky__glow { display: none; }
+
+/* Type: El Messiri 600/700 display, Bitter 400/400i/600 voice, Source Sans 3 400/600/800 body + labels, Amiri for Arabic. */
+.hero h1.x-zig { font-size: clamp(38px, 5.2vw, 67px); line-height: 1.08; }
+.x-tail__sand, .x-tail__forest { font-size: inherit; }
+.x-zig__tail { font-size: clamp(28px, 3.6vw, 50px); }
+main section h2 { line-height: 1.08; }
+@media (max-width: 600px) { main section h2, main section h2 .x-rv-line { font-size: 28px; } }
+.x-rv-line, .x-tl__year { font-weight: 600; }
+.x-tl__year { font-size: 21px; }
+.x-flip__quote { font-size: 16px; }
+.x-flip__q { font-size: 16px; }
+.x-btn { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
+.x-navlinks a, .x-foot__nav a, .x-jm__tag, .x-intro__skip { font-size: 12px; }
+.x-jm__label, #worlds .x-jm__label { font-size: 16px; font-weight: 600; }
+@media (max-width: 600px) { .x-for__intro, .head__sub, p.x-rv-item { font-size: 16px; } }
+.head__eyebrow, .x-flips-hint, .x-flip__eyebrow, .x-swipe-hint, .x-progress__text { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saddle); }
+.x-dark .x-swipe-hint, .x-dark .head__eyebrow, .x-dark .x-progress__text { color: var(--sand); }
+.x-faith__ar { font: 400 21px/2.2 "Amiri", serif; }
+@media (max-width: 600px) { .x-faith__ar { font-size: 16px; } }
+
+/* Reading measure and breathing room */
+main section p { max-width: 62ch; }
+.hero p, .x-flip p, .x-steps p, .x-for__grid p { max-width: none; }
+#for, .x-clarity, #topics, #offer { padding-block: clamp(80px, 7.8vw, 112px); }
+.x-panel, .x-faith { padding-block: clamp(64px, 7.8vw, 112px); }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+
+/* Specificity pass: older rules are more specific */
+.hero .x-tail__sand, .hero .x-tail__forest { font-size: clamp(28px, 3.5vw, 50px); }
+main section.x-clarity { padding-block: clamp(80px, 7.8vw, 112px); }
+main section.x-panel, main section.x-faith, main section#how { padding-block: clamp(64px, 7.8vw, 112px); }
+main section#intake { padding-top: clamp(64px, 7.8vw, 112px); }
+.x-for__gain { font-size: 28px; }
+.x-offer__fig { font-size: 50px; }
+.x-flip .x-flip__q, .x-flip .x-flip__quote { font-size: 16px; }
+#worlds .x-jm__tag { font-size: 12px; }
+.x-top .x-btn--small { font-size: 12px; }
+.x-intro__in, .x-intro__out { font-size: clamp(21px, 2vw, 28px); }
+.x-worlds .x-swipe-hint, .x-tl .x-swipe-hint { color: var(--ink); }
+@media (max-width: 600px) {
+  main section p.x-rv-item, main section .head__sub, main section .x-for__intro { font-size: 16px; }
+  .x-for__gain { font-size: 21px; }
+  .x-offer__fig { font-size: 38px; }
+  main section.x-clarity { padding-block: 80px; }
+  main section.x-panel, main section.x-faith, main section#how { padding-block: 64px; }
+}
+
+/* Final pass: rules that out-rank the layer above */
+main section.x-clarity { padding-block: clamp(80px, 7.8vw, 112px) !important; }
+main section.x-panel, main section.x-faith, main section#how { padding-block: clamp(64px, 7.8vw, 112px) !important; }
+.x-intro .x-intro__in, .x-intro .x-intro__out { font-size: clamp(21px, 2vw, 28px) !important; }
+@media (max-width: 600px) {
+  main section p.x-rv-item { font-size: 16px !important; }
+  main section p.x-for__gain.x-rv-item { font-size: 21px !important; }
+  main section p.x-offer__fig.x-rv-item { font-size: 38px !important; }
+  main section.x-clarity { padding-block: 80px !important; }
+  main section.x-panel, main section.x-faith, main section#how { padding-block: 64px !important; }
+}

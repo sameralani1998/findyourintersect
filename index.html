@@ -11,10 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=El+Messiri:wght@600;700&family=Source+Sans+3:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bitter:ital,wght@0,400;0,600;1,400&family=El+Messiri:wght@600;700&family=Source+Sans+3:wght@400;600;800&display=swap"
     />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -22,7 +21,7 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
       /* Entry intro: breathe into the website */
-      .x-intro { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 32px 20px 72px; background: #F3ECDF; color: #2A2420; overflow: auto; transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1); }
+      .x-intro { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 32px 20px 72px; background: #F3ECDF; color: #2A2420; overflow: auto; transition: opacity 0.7s cubic-bezier(0.16, 1, 0.30, 1), transform 0.7s cubic-bezier(0.16, 1, 0.30, 1); }
       .x-intro::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, #EFE5D3 0%, #E8DCC6 26%, #A09A80 46%, #546248 62%, #2F3E2C 76%); }
       .x-intro[hidden] { display: none; }
       .x-intro.is-leaving { opacity: 0; transform: translateY(-28px); pointer-events: none; }
@@ -35,8 +34,8 @@
       @keyframes x-intro-lead { from { opacity: 0; } to { opacity: 1; } }
       .x-intro__l { transform: translateX(-75px) scale(0.78); animation: x-intro-l 8s linear 0.5s both; }
       .x-intro__r { transform: translateX(75px) scale(0.78); animation: x-intro-r 8s linear 0.5s both; }
-      @keyframes x-intro-l { 0% { transform: translateX(-75px) scale(0.78); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); } 50% { transform: translateX(22px) scale(1.12); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); } 100% { transform: translateX(0) scale(1); } }
-      @keyframes x-intro-r { 0% { transform: translateX(75px) scale(0.78); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); } 50% { transform: translateX(-22px) scale(1.12); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); } 100% { transform: translateX(0) scale(1); } }
+      @keyframes x-intro-l { 0% { transform: translateX(-75px) scale(0.78); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 50% { transform: translateX(22px) scale(1.12); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { transform: translateX(0) scale(1); } }
+      @keyframes x-intro-r { 0% { transform: translateX(75px) scale(0.78); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 50% { transform: translateX(-22px) scale(1.12); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { transform: translateX(0) scale(1); } }
       .x-intro__fill, .x-intro__lens { opacity: 0; transition: opacity 0.8s ease-out; }
       .x-intro.is-locked .x-intro__fill, .x-intro.is-locked .x-intro__lens { opacity: 1; }
       .x-intro__bloom { opacity: 0; }
@@ -612,7 +611,7 @@
       }
 
       /* Motion curve shared by the flips, lifts and reveals */
-      :root, :root[data-theme] { --ease-out: cubic-bezier(.22,1,.36,1); }
+      :root, :root[data-theme] { --ease-out: cubic-bezier(0.16, 1, 0.30, 1); }
 
       /* Reframe cards: thought on the front, the question on the back */
       .x-flips-hint { margin-top: 8px; font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--text-secondary); }
@@ -626,7 +625,7 @@
       }
       .x-flip:hover, .x-flip:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 12px 18px rgb(36 25 19 / 0.16)); }
       .x-flip:focus-visible { outline: 2px solid #b9774e; outline-offset: 4px; }
-      .x-flip__inner { display: grid; width: 100%; height: 100%; border-radius: 50%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(.22,1,.36,1); }
+      .x-flip__inner { display: grid; width: 100%; height: 100%; border-radius: 50%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.16, 1, 0.30, 1); }
       .x-flip.is-flipped .x-flip__inner { transform: rotateY(180deg); }
       .x-flip__face {
         grid-area: 1 / 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;
@@ -654,7 +653,7 @@
         background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.28) 50%, transparent 100%);
         transform: translateX(-120%) skewX(-12deg);
       }
-      .x-flip.is-turning .x-flip__face::after { animation: x-sweep 0.8s cubic-bezier(.22,1,.36,1); }
+      .x-flip.is-turning .x-flip__face::after { animation: x-sweep 0.8s cubic-bezier(0.16, 1, 0.30, 1); }
       @keyframes x-sweep { 0% { opacity: 1; transform: translateX(-120%) skewX(-12deg); } 100% { opacity: 0; transform: translateX(260%) skewX(-12deg); } }
       /* Phones: two smaller circles side by side, text scaled down to fit */
       @media (max-width: 599px) {
@@ -706,12 +705,12 @@
       .x-progress { display: grid; gap: 10px; max-width: 640px; margin-bottom: 26px; }
       .x-progress__text { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: var(--eyebrow-track); color: var(--sand); }
       .x-progress__track { height: 4px; border-radius: 999px; background: #e8dcc6; overflow: hidden; }
-      .x-progress__fill { height: 100%; width: 20%; border-radius: inherit; background: linear-gradient(90deg, #b9774e, #2f3e2c); transition: width 0.6s cubic-bezier(.22,1,.36,1); }
+      .x-progress__fill { height: 100%; width: 20%; border-radius: inherit; background: linear-gradient(90deg, #b9774e, #2f3e2c); transition: width 0.6s cubic-bezier(0.16, 1, 0.30, 1); }
       .x-step[hidden] { display: none; }
       .x-step--group { display: grid; gap: 22px; }
       #f-other-wrap { margin-top: 6px; }
       #f-other-wrap[hidden] { display: none; }
-      .x-step.is-entering { animation: x-step-in 0.45s cubic-bezier(.22,1,.36,1) both; }
+      .x-step.is-entering { animation: x-step-in 0.45s cubic-bezier(0.16, 1, 0.30, 1) both; }
       @keyframes x-step-in { from { opacity: 0; transform: translateX(var(--dx, 16px)); } to { opacity: 1; transform: none; } }
       .x-stepnav { display: flex; flex-wrap: wrap; gap: 12px; }
       .x-stepnav [hidden] { display: none; }
@@ -785,7 +784,7 @@
       .x-edge-line--top { top: 0; }
       .x-edge-line--bottom { bottom: 0; }
       .x-edge-line path { fill: none; stroke: rgb(233 196 106 / 0.75); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-      .x-draw.x-armed path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1), opacity 0.2s linear; }
+      .x-draw.x-armed path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.30, 1), opacity 0.2s linear; }
       .x-draw.x-armed.is-in path { stroke-dashoffset: 0; opacity: 1; }
 
       /* Gold rule under every section heading, drawn just after the heading reveal */
@@ -794,7 +793,7 @@
       .x-worlds__title h2::after { justify-self: center; margin-inline: auto; }
       .x-worlds__title h2::after { transform-origin: center; }
       .x-worlds__title h2::after { display: none; }
-      .x-rv-arm h2::after { transform: scaleX(0); transition: transform 0.9s cubic-bezier(.22,1,.36,1) 0.75s; }
+      .x-rv-arm h2::after { transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.16, 1, 0.30, 1) 0.75s; }
       .x-rv-arm.is-in h2::after { transform: scaleX(1); }
 
       /* Premium primary buttons: gold sweep, magnetic pull (script), press */
@@ -807,7 +806,7 @@
       /* Text links: underline draws left to right */
       .x-thanks a, main p a:not([class]) { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; }
       @media (hover: hover) {
-        .x-thanks a, main p a:not([class]) { background-size: 0 1.5px; transition: background-size 0.4s cubic-bezier(.22,1,.36,1); }
+        .x-thanks a, main p a:not([class]) { background-size: 0 1.5px; transition: background-size 0.4s cubic-bezier(0.16, 1, 0.30, 1); }
         .x-thanks a:hover, .x-thanks a:focus-visible, main p a:not([class]):hover, main p a:not([class]):focus-visible { background-size: 100% 1.5px; }
       }
 
@@ -1303,7 +1302,8 @@
       .x-foot__anim { overflow: visible; }
       .x-foot__anim .ftl-ring { transform-box: view-box; }
     </style>
-</head>
+    <link rel="stylesheet" href="brand-v32.css?v=1" />
+  </head>
   <body>
     <div class="x-intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Intersect Coaching">
       <div class="x-intro__inner">
@@ -2668,8 +2668,7 @@
             .fromTo(lens, { opacity: 0, scale: 0.35, svgOrigin: "0 0" }, { opacity: 1, duration: 2 * F, ease: "none" }, gold)
             .to(lens, { scale: 1, duration: 9 * F, ease: "power3.out" }, gold)   // gold spreads from the centre, like leaf on wet ink
             .to(wm, { opacity: 1, duration: 12 * F, ease: "power2.out" }, gold)
-            .fromTo(shine, { opacity: 1, x: -10 }, { x: 250, duration: 0.7, ease: "none" }, gold + 6 * F)   // one soft shimmer
-            .set(shine, { opacity: 0 });
+            .set(shine, { opacity: 0 }, 0);   // v3.2: no shimmer or glow on the logo
           ScrollTrigger.create({ trigger: logo, start: "bottom 92%", once: true, onEnter: function () { tl.play(); } });
         }
       })();
