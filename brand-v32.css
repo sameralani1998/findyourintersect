@@ -97,3 +97,6 @@ main section.x-panel, main section.x-faith, main section#how { padding-block: cl
   main section.x-clarity { padding-block: 80px !important; }
   main section.x-panel, main section.x-faith, main section#how { padding-block: 64px !important; }
 }
+/* Samer sign-off Dec 24 2026: verse stays 21px on phone; hero legibility shadows kept */
+@media (max-width: 600px) { .x-faith__ar { font-size: 21px; } }
+.x-for__help { margin-top: 16px; }
